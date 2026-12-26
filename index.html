@@ -3,47 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PIK-R Adhipraba Garlic — Ruang Aman, Tenang &amp; Terjaga untuk Remaja</title>
+  <title>PIK-R Adhipraba Garlic — Ruang Aman &amp; Konseling Remaja</title>
 
   <!--
-    CATATAN KEAMANAN (CSP):
-    Jangan aktifkan meta Content-Security-Policy ketat di file HTML tunggal tanpa 'unsafe-inline'
-    karena akan memblokir <style> dan <script> inline. Saat nanti kode dipisah ke file eksternal
-    (style.css & app.js) di HTTPS/CDN, kamu dapat mengaktifkan header CSP berikut:
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com;" />
+    REFERENSI CONTENT SECURITY POLICY (OPSIONAL):
+    Jangan aktifkan di pratinjau/iframe sandbox agar CSS & script inline tetap berjalan.
+    Setelah diunggah ke GitHub Pages (HTTPS), Anda dapat mengaktifkan tag di bawah ini jika diperlukan:
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://www.gstatic.com https://*.googleapis.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com;">
   -->
 
   <style>
     /* =========================================================================
-       1. VARIABEL DESAIN — BOTANICAL WELLNESS (PURE INTERNAL CSS)
+       1. VARIABEL DESAIN — BOTANICAL WELLNESS (100% PURE INTERNAL CSS)
        ========================================================================= */
     :root {
       --bg-ivory: #FBF9F5;
       --surface: #FFFFFF;
-      --surface-soft: #F4F0E8;
-      --surface-sage: #EDF4F0;
-      --surface-lavender: #F2F1F8;
-      --surface-sky: #ECF4F7;
-      --surface-terra: #FAF0EC;
-
-      --border-soft: #E6E1D8;
-      --border-sage: #C6DBD0;
-      --border-lavender: #D5D2E8;
-      --border-sky: #C4DCE4;
-      --border-terra: #E8C7BA;
-
-      --text-main: #23302A;
-      --text-secondary: #4E5E56;
-      --text-muted: #708078;
+      --surface-soft: #F3EFE7;
+      --border: #E8E3D9;
+      --border-strong: #D6CFC1;
 
       --sage: #3B6A54;
       --sage-dark: #2C5240;
+      --sage-soft: #E8F1EC;
+      --sage-border: #C3D9CD;
+
       --lavender: #676196;
-      --lavender-dark: #524D7D;
+      --lavender-dark: #514B7B;
+      --lavender-soft: #EFEFF8;
+      --lavender-border: #D2D0EA;
+
       --sky: #4A7E91;
-      --sky-dark: #386373;
-      --terracotta: #B36B50;
-      --terracotta-dark: #94543D;
+      --sky-dark: #376170;
+      --sky-soft: #E9F3F6;
+      --sky-border: #C2DCE4;
+
+      --terra: #B36B50;
+      --terra-dark: #93533C;
+      --terra-soft: #FBF0EC;
+      --terra-border: #EAC5B8;
+
+      --amber: #9A6B1E;
+      --amber-soft: #FBF4E4;
+      --amber-border: #E8D2A2;
+
+      --text-main: #232A25;
+      --text-secondary: #5A655D;
+      --text-muted: #768178;
 
       --radius-sm: 10px;
       --radius-md: 14px;
@@ -51,12 +58,12 @@
       --radius-xl: 26px;
       --radius-pill: 9999px;
 
-      --shadow-sm: 0 2px 8px rgba(35, 48, 42, 0.05);
-      --shadow-md: 0 10px 26px rgba(35, 48, 42, 0.07);
-      --shadow-lg: 0 18px 40px rgba(35, 48, 42, 0.12);
+      --shadow-sm: 0 2px 8px rgba(35, 42, 37, 0.04);
+      --shadow-md: 0 10px 28px rgba(35, 42, 37, 0.06);
+      --shadow-lg: 0 20px 44px rgba(35, 42, 37, 0.14);
 
-      --font-serif: Georgia, Cambria, "Times New Roman", serif;
-      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
     *, *::before, *::after {
@@ -72,8 +79,8 @@
 
     body {
       font-family: var(--font-sans);
-      color: var(--text-main);
       background-color: var(--bg-ivory);
+      color: var(--text-main);
       line-height: 1.6;
       min-height: 100vh;
       display: flex;
@@ -82,41 +89,23 @@
       position: relative;
     }
 
-    /* Elemen dekoratif latar — pointer-events: none agar tidak pernah menghalangi klik */
-    .bg-ornament {
+    .bg-glow {
       position: fixed;
       border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.5;
       pointer-events: none;
       z-index: 0;
-      filter: blur(55px);
-      opacity: 0.55;
     }
-    .bg-ornament-1 {
-      top: -120px;
-      left: -100px;
-      width: 360px;
-      height: 360px;
-      background: #DCEBE2;
-    }
-    .bg-ornament-2 {
-      top: 120px;
-      right: -120px;
-      width: 340px;
-      height: 340px;
-      background: #E7E4F4;
-    }
+    .bg-glow-1 { top: -120px; left: -120px; width: 380px; height: 380px; background: #DDECE3; }
+    .bg-glow-2 { top: 180px; right: -130px; width: 350px; height: 350px; background: #E6E4F4; }
 
     h1, h2, h3, h4, .font-serif {
       font-family: var(--font-serif);
       font-weight: 700;
-      letter-spacing: -0.015em;
       line-height: 1.24;
+      letter-spacing: -0.015em;
       color: var(--text-main);
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
     }
 
     button, input, textarea, select {
@@ -131,22 +120,20 @@
       color: inherit;
     }
 
-    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
       outline: 2px solid var(--sage);
       outline-offset: 2px;
     }
 
+    .hidden { display: none !important; }
+
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 1.25rem;
       position: relative;
       z-index: 2;
-    }
-
-    .hidden {
-      display: none !important;
     }
 
     .icon {
@@ -160,11 +147,11 @@
       flex-shrink: 0;
       pointer-events: none;
     }
-    .icon-sm { width: 17px; height: 17px; }
+    .icon-sm { width: 16px; height: 16px; }
     .icon-lg { width: 24px; height: 24px; }
 
     /* =========================================================================
-       2. NAVBAR LENGKET (STICKY) & MENU HAMBURGER
+       2. NAVBAR STICKY & HAMBURGER MOBILE
        ========================================================================= */
     .navbar {
       position: sticky;
@@ -173,22 +160,21 @@
       background: rgba(251, 249, 245, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border);
     }
 
     .navbar-inner {
+      min-height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 70px;
       gap: 1rem;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.7rem;
-      cursor: pointer;
+      gap: 0.72rem;
       text-align: left;
       min-height: 44px;
     }
@@ -196,7 +182,7 @@
     .brand-mark {
       width: 40px;
       height: 40px;
-      border-radius: 13px;
+      border-radius: 12px;
       background: var(--sage);
       color: #FBF9F5;
       display: flex;
@@ -206,193 +192,137 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .brand-name {
+    .brand-title {
       font-family: var(--font-serif);
       font-size: 1.05rem;
       font-weight: 700;
-      color: var(--text-main);
       display: block;
       line-height: 1.15;
     }
 
     .brand-sub {
       font-size: 0.72rem;
-      color: var(--text-muted);
       font-weight: 600;
+      color: var(--text-muted);
       display: block;
     }
 
     .nav-desktop {
       display: none;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
       background: var(--surface-soft);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border);
       padding: 0.3rem;
       border-radius: var(--radius-md);
     }
 
-    .nav-item {
+    .nav-link {
       min-height: 40px;
-      padding: 0.5rem 1rem;
+      padding: 0.45rem 0.95rem;
       border-radius: var(--radius-sm);
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
       color: var(--text-secondary);
       transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .nav-item:hover {
-      color: var(--sage);
-      background: rgba(255, 255, 255, 0.7);
-    }
-
-    .nav-item.active {
-      background: var(--surface);
-      color: var(--sage);
-      font-weight: 700;
-      box-shadow: var(--shadow-sm);
-    }
+    .nav-link:hover { color: var(--sage); background: rgba(255, 255, 255, 0.72); }
+    .nav-link.active { background: var(--surface); color: var(--sage); font-weight: 700; box-shadow: var(--shadow-sm); }
 
     .nav-toggle {
       width: 44px;
       height: 44px;
       border-radius: var(--radius-sm);
       background: var(--surface);
-      border: 1px solid var(--border-soft);
-      color: var(--text-main);
+      border: 1px solid var(--border);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .nav-toggle:active {
-      transform: scale(0.96);
+      color: var(--text-main);
     }
 
     .mobile-menu {
       display: none;
+      flex-direction: column;
+      gap: 0.4rem;
       background: var(--bg-ivory);
-      border-top: 1px solid var(--border-soft);
+      border-top: 1px solid var(--border);
       padding: 0.85rem 1.25rem 1.15rem;
       box-shadow: var(--shadow-md);
     }
+    .mobile-menu.open { display: flex; }
 
-    .mobile-menu.open {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .mobile-nav-item {
+    .mobile-link {
       width: 100%;
       min-height: 46px;
-      padding: 0.7rem 1rem;
+      padding: 0.65rem 1rem;
       border-radius: var(--radius-sm);
       text-align: left;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       font-weight: 600;
       color: var(--text-secondary);
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
-
-    .mobile-nav-item.active {
-      background: var(--surface-sage);
-      color: var(--sage);
-      font-weight: 700;
-    }
+    .mobile-link.active { background: var(--sage-soft); color: var(--sage); font-weight: 700; }
 
     /* =========================================================================
-       3. KOMPONEN UMUM (TOMBOL, KARTU, BADGE, CALLOUT)
+       3. KOMPONEN UMUM (TOMBOL, KARTU, BADGE, BANNER, FORM)
        ========================================================================= */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
+      gap: 0.48rem;
       min-height: 46px;
-      padding: 0.72rem 1.3rem;
+      padding: 0.7rem 1.25rem;
       border-radius: var(--radius-md);
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       font-weight: 700;
-      cursor: pointer;
       transition: background-color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
     }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.62; cursor: not-allowed; }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
+    .btn-sm { min-height: 39px; padding: 0.42rem 0.9rem; font-size: 0.83rem; border-radius: var(--radius-sm); }
+    .btn-block { width: 100%; }
 
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .btn-primary {
-      background: var(--sage);
-      color: #FFFFFF;
-      box-shadow: 0 5px 14px rgba(59, 106, 84, 0.2);
-    }
+    .btn-primary { background: var(--sage); color: #FFFFFF; box-shadow: 0 5px 14px rgba(59, 106, 84, 0.2); }
     .btn-primary:hover:not(:disabled) { background: var(--sage-dark); }
 
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--sage);
-      border: 1px solid var(--border-sage);
-    }
-    .btn-secondary:hover:not(:disabled) { background: var(--surface-sage); }
+    .btn-secondary { background: var(--surface); color: var(--sage); border: 1px solid var(--sage-border); }
+    .btn-secondary:hover:not(:disabled) { background: var(--sage-soft); }
 
-    .btn-lavender {
-      background: var(--lavender);
-      color: #FFFFFF;
-      box-shadow: 0 5px 14px rgba(103, 97, 150, 0.2);
-    }
+    .btn-lavender { background: var(--lavender); color: #FFFFFF; box-shadow: 0 5px 14px rgba(103, 97, 150, 0.2); }
     .btn-lavender:hover:not(:disabled) { background: var(--lavender-dark); }
 
-    .btn-sky {
-      background: var(--sky);
-      color: #FFFFFF;
-    }
+    .btn-sky { background: var(--sky); color: #FFFFFF; }
     .btn-sky:hover:not(:disabled) { background: var(--sky-dark); }
 
-    .btn-danger {
-      background: var(--terracotta);
-      color: #FFFFFF;
-    }
-    .btn-danger:hover:not(:disabled) { background: var(--terracotta-dark); }
+    .btn-danger { background: var(--terra); color: #FFFFFF; }
+    .btn-danger:hover:not(:disabled) { background: var(--terra-dark); }
 
-    .btn-danger-soft {
-      background: var(--surface-terra);
-      color: var(--terracotta);
-      border: 1px solid var(--border-terra);
-    }
+    .btn-danger-soft { background: var(--terra-soft); color: var(--terra); border: 1px solid var(--terra-border); }
     .btn-danger-soft:hover:not(:disabled) { background: #F5E0D7; }
 
-    .btn-ghost {
-      background: var(--surface-soft);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-soft);
-    }
-    .btn-ghost:hover:not(:disabled) {
-      background: #EAE4D8;
-      color: var(--text-main);
-    }
+    .btn-ghost { background: var(--surface-soft); color: var(--text-secondary); border: 1px solid var(--border); }
+    .btn-ghost:hover:not(:disabled) { background: #EAE4D8; color: var(--text-main); }
 
-    .btn-sm {
-      min-height: 40px;
-      padding: 0.45rem 0.95rem;
-      font-size: 0.84rem;
-      border-radius: var(--radius-sm);
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: inline-block;
     }
-
-    .btn-block { width: 100%; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       padding: 1.5rem;
       box-shadow: var(--shadow-sm);
@@ -401,524 +331,66 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.32rem 0.8rem;
+      gap: 0.38rem;
+      padding: 0.3rem 0.78rem;
       border-radius: var(--radius-pill);
       font-size: 0.76rem;
       font-weight: 700;
-      background: var(--surface-sage);
+      background: var(--sage-soft);
       color: var(--sage);
-      border: 1px solid var(--border-sage);
+      border: 1px solid var(--sage-border);
     }
-    .badge.lavender {
-      background: var(--surface-lavender);
-      color: var(--lavender);
-      border-color: var(--border-lavender);
+    .badge.lavender { background: var(--lavender-soft); color: var(--lavender); border-color: var(--lavender-border); }
+    .badge.sky { background: var(--sky-soft); color: var(--sky); border-color: var(--sky-border); }
+    .badge.amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .badge.terra { background: var(--terra-soft); color: var(--terra); border-color: var(--terra-border); }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+      flex-shrink: 0;
     }
-    .badge.sky {
-      background: var(--surface-sky);
-      color: var(--sky);
-      border-color: var(--border-sky);
-    }
-    .badge.terra {
-      background: var(--surface-terra);
-      color: var(--terracotta);
-      border-color: var(--border-terra);
-    }
+    .status-dot.pulse { animation: pulseDot 1.6s ease-in-out infinite; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
     .callout {
-      padding: 1rem 1.15rem;
+      padding: 0.95rem 1.15rem;
       border-radius: var(--radius-md);
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       line-height: 1.55;
       display: flex;
       gap: 0.7rem;
       align-items: flex-start;
     }
-    .callout-info {
-      background: var(--surface-sky);
-      border: 1px solid var(--border-sky);
-      color: #2B5260;
-    }
-    .callout-warn {
-      background: var(--surface-terra);
-      border: 1px solid var(--border-terra);
-      color: #7D442F;
-    }
-    .callout-sage {
-      background: var(--surface-sage);
-      border: 1px solid var(--border-sage);
-      color: var(--sage-dark);
-    }
+    .callout-sage { background: var(--sage-soft); border: 1px solid var(--sage-border); color: var(--sage-dark); }
+    .callout-sky { background: var(--sky-soft); border: 1px solid var(--sky-border); color: #2D5361; }
+    .callout-amber { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #755115; }
+    .callout-terra { background: var(--terra-soft); border: 1px solid var(--terra-border); color: #7C422D; }
 
-    /* =========================================================================
-       4. HALAMAN SPA
-       ========================================================================= */
-    main {
-      flex: 1;
-      padding: 1.75rem 0 3.5rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    .page {
-      display: none;
-    }
-
-    .page.active {
-      display: block;
-      animation: pageFade 0.3s ease forwards;
-    }
-
-    @keyframes pageFade {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .page-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-bottom: 1.25rem;
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .page-title {
-      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
-      margin-top: 0.45rem;
-    }
-
-    .page-subtitle {
-      font-size: 0.96rem;
-      color: var(--text-secondary);
-      margin-top: 0.3rem;
-      max-width: 640px;
-    }
-
-    /* =========================================================================
-       5. BERANDA
-       ========================================================================= */
-    .hero {
-      background: linear-gradient(145deg, #FFFFFF 0%, var(--surface-sage) 55%, var(--surface-lavender) 100%);
-      border: 1px solid var(--border-soft);
-      border-radius: 28px;
-      padding: 2.2rem 1.6rem;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 2.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-      align-items: flex-start;
-    }
-
-    .hero-title {
-      font-size: clamp(1.95rem, 4.4vw, 3.05rem);
-      max-width: 720px;
-    }
-
-    .hero-title span {
-      color: var(--sage);
-      font-style: italic;
-    }
-
-    .hero-desc {
-      font-size: 1.02rem;
-      color: var(--text-secondary);
-      max-width: 620px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      padding-top: 0.35rem;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-    }
-
-    .module-card {
-      width: 100%;
-      text-align: left;
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-xl);
-      padding: 1.6rem;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.25rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .module-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-sage);
-    }
-
-    .module-card:active {
-      transform: scale(0.99);
-    }
-
-    .module-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 0.9rem;
-    }
-    .module-icon.sage { background: var(--surface-sage); color: var(--sage); }
-    .module-icon.lavender { background: var(--surface-lavender); color: var(--lavender); }
-    .module-icon.sky { background: var(--surface-sky); color: var(--sky); }
-
-    .module-card h3 {
-      font-size: 1.28rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .module-card p {
-      font-size: 0.91rem;
-      color: var(--text-secondary);
-    }
-
-    .module-link-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border-soft);
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--sage);
-    }
-    .module-card.lavender-card .module-link-row { color: var(--lavender); }
-    .module-card.sky-card .module-link-row { color: var(--sky); }
-
-    .privacy-section {
-      margin-top: 2.75rem;
-    }
-
-    .privacy-box {
-      background: var(--bg-ivory);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    /* =========================================================================
-       6. TAB INTERAKTIF
-       ========================================================================= */
-    .tab-bar {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.45rem;
-      background: var(--surface-soft);
-      border: 1px solid var(--border-soft);
-      padding: 0.4rem;
-      border-radius: var(--radius-lg);
-      margin-bottom: 1.5rem;
-    }
-
-    .tab-bar.cols-2 {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .tab-btn {
-      min-height: 46px;
-      padding: 0.65rem 0.9rem;
-      border-radius: var(--radius-md);
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .tab-btn:hover { color: var(--sage); }
-
-    .tab-btn.active {
-      background: var(--surface);
-      color: var(--sage);
-      font-weight: 700;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .tab-btn.lavender.active {
-      color: var(--lavender);
-    }
-
-    .tab-panel { display: none; }
-    .tab-panel.active {
-      display: block;
-      animation: pageFade 0.25s ease forwards;
-    }
-
-    /* =========================================================================
-       7. MODUL 1: EMOTION TOOLKIT
-       ========================================================================= */
-    .breathing-wrap {
-      max-width: 540px;
-      margin: 0 auto;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.35rem;
-      padding: 0.75rem 0;
-    }
-
-    .breath-stage {
-      position: relative;
-      width: 248px;
-      height: 248px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0.25rem 0;
-    }
-
-    .breath-outline {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 1.5px dashed var(--border-sage);
-      background: rgba(237, 244, 240, 0.55);
-      pointer-events: none;
-    }
-
-    .breath-circle {
-      width: 184px;
-      height: 184px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #FFFFFF, #D8ECE1 72%, #C0DBCC 100%);
-      border: 1px solid var(--border-sage);
-      box-shadow: 0 12px 30px rgba(59, 106, 84, 0.16);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: transform 4s ease-in-out;
-      transform: scale(0.76);
-      user-select: none;
-    }
-
-    .breath-label {
-      font-family: var(--font-serif);
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--sage);
-    }
-
-    .breath-sec {
-      font-family: var(--font-serif);
-      font-size: 2.65rem;
-      font-weight: 700;
-      line-height: 1.05;
-      color: var(--text-main);
-    }
-
-    .phase-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.45rem;
-      width: 100%;
-    }
-
-    .phase-step {
-      padding: 0.55rem 0.35rem;
-      border-radius: var(--radius-sm);
-      background: var(--surface-soft);
-      border: 1px solid var(--border-soft);
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .phase-step.active {
-      background: var(--sage);
-      border-color: var(--sage);
-      color: #FFFFFF;
-    }
-
-    .breath-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.65rem;
-      align-items: center;
-    }
-
-    .progress-box {
-      background: var(--surface-sky);
-      border: 1px solid var(--border-sky);
-      border-radius: var(--radius-md);
-      padding: 0.95rem 1.1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      border-radius: var(--radius-pill);
-      background: #FFFFFF;
-      border: 1px solid var(--border-sky);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--sky), var(--sage));
-      transition: width 0.25s ease;
-    }
-
-    .grounding-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-
-    .grounding-item {
-      background: var(--bg-ivory);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 1.1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .grounding-check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
-      cursor: pointer;
-    }
-
-    .grounding-check-row input[type="checkbox"] {
-      width: 22px;
-      height: 22px;
-      margin-top: 0.15rem;
-      accent-color: var(--sage);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .grounding-note {
-      width: 100%;
-      min-height: 44px;
-      padding: 0.65rem 0.9rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-soft);
-      background: var(--surface);
-      color: var(--text-main);
-      font-size: 0.88rem;
-    }
-
-    .venting-textarea {
-      width: 100%;
-      min-height: 190px;
-      padding: 1.1rem;
-      border-radius: var(--radius-lg);
-      border: 1.5px solid var(--border-lavender);
-      background: var(--bg-ivory);
-      color: var(--text-main);
-      font-size: 0.95rem;
-      line-height: 1.6;
-      resize: vertical;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .venting-textarea:focus {
-      background: var(--surface);
-      border-color: var(--lavender);
-    }
-
-    .venting-dissolve {
-      animation: dissolveFade 1.15s ease forwards;
-    }
-
-    @keyframes dissolveFade {
-      0% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0px); }
-      55% { opacity: 0.4; transform: translateY(-8px) scale(0.98); filter: blur(3px); }
-      100% { opacity: 0; transform: translateY(-20px) scale(0.94); filter: blur(8px); }
-    }
-
-    /* =========================================================================
-       8. MODUL 2: FORM & KONSELING ANONIM
-       ========================================================================= */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.35rem;
-      align-items: start;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .form-label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
+    .form-group { display: flex; flex-direction: column; gap: 0.38rem; }
+    .form-label { font-size: 0.88rem; font-weight: 700; color: var(--text-main); }
     .form-input, .form-textarea, .form-select {
       width: 100%;
       min-height: 46px;
       padding: 0.72rem 0.95rem;
       border-radius: var(--radius-md);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border);
       background: var(--bg-ivory);
       color: var(--text-main);
       font-size: 0.94rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
-
     .form-input:focus, .form-textarea:focus, .form-select:focus {
       background: var(--surface);
       border-color: var(--lavender);
     }
+    .form-textarea { min-height: 132px; resize: vertical; line-height: 1.58; }
 
-    .form-textarea {
-      min-height: 125px;
-      resize: vertical;
-    }
-
-    .password-wrap {
-      position: relative;
-    }
-
-    .password-wrap .form-input {
-      padding-right: 3.1rem;
-    }
-
+    .password-wrap { position: relative; }
+    .password-wrap .form-input { padding-right: 3.1rem; }
     .eye-btn {
       position: absolute;
       right: 4px;
@@ -932,140 +404,443 @@
       align-items: center;
       justify-content: center;
     }
+    .eye-btn:hover { background: var(--surface-soft); color: var(--text-main); }
 
-    .eye-btn:hover {
-      background: var(--surface-soft);
-      color: var(--text-main);
+    /* =========================================================================
+       4. HALAMAN SPA & LAYOUT
+       ========================================================================= */
+    main {
+      flex: 1;
+      padding: 1.75rem 0 3.75rem;
+      position: relative;
+      z-index: 2;
     }
 
-    .checkbox-label {
+    .page { display: none; }
+    .page.active {
+      display: block;
+      animation: fadeSlide 0.28s ease forwards;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
       display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      cursor: pointer;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-title { font-size: clamp(1.65rem, 3.2vw, 2.25rem); margin-top: 0.45rem; }
+    .page-sub { font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.3rem; max-width: 650px; }
+
+    .stack-xs { display: flex; flex-direction: column; gap: 0.35rem; }
+    .stack-sm { display: flex; flex-direction: column; gap: 0.65rem; }
+    .stack-md { display: flex; flex-direction: column; gap: 1.15rem; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem; }
+    .row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .text-sm { font-size: 0.88rem; }
+    .text-xs { font-size: 0.79rem; }
+    .text-sec { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+
+    /* =========================================================================
+       5. BERANDA
+       ========================================================================= */
+    .hero {
+      background: linear-gradient(145deg, #FFFFFF 0%, var(--sage-soft) 58%, var(--lavender-soft) 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 2.15rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: center;
     }
 
-    .checkbox-label input {
-      width: 19px;
-      height: 19px;
-      margin-top: 0.1rem;
-      accent-color: var(--lavender);
-      flex-shrink: 0;
+    .hero-title { font-size: clamp(1.9rem, 4.3vw, 2.95rem); }
+    .hero-title span { color: var(--sage); font-style: italic; }
+    .hero-desc { font-size: 1rem; color: var(--text-secondary); max-width: 580px; }
+
+    .cloud-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-sm);
     }
 
-    .ticket-box {
-      background: var(--surface-lavender);
-      border: 1.5px solid var(--border-lavender);
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 1.35rem; align-items: start; }
+
+    .module-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-xl);
-      padding: 1.4rem;
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .module-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--sage-border); }
+
+    .module-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.9rem;
+    }
+    .module-icon.sage { background: var(--sage-soft); color: var(--sage); }
+    .module-icon.lavender { background: var(--lavender-soft); color: var(--lavender); }
+    .module-icon.sky { background: var(--sky-soft); color: var(--sky); }
+
+    .module-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--sage);
+    }
+    .module-card.lav .module-footer { color: var(--lavender); }
+    .module-card.sky .module-footer { color: var(--sky); }
+
+    .privacy-strip {
+      margin-top: 2.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .privacy-item {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    /* =========================================================================
+       6. TABS
+       ========================================================================= */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 0.38rem;
+      border-radius: var(--radius-lg);
+      margin-bottom: 1.4rem;
+    }
+
+    .tab-btn {
+      min-height: 45px;
+      padding: 0.6rem 0.95rem;
+      border-radius: var(--radius-md);
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .tab-btn:hover { color: var(--sage); }
+    .tab-btn.active { background: var(--surface); color: var(--sage); font-weight: 700; box-shadow: var(--shadow-sm); }
+    .tab-btn.lav.active { color: var(--lavender); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeSlide 0.25s ease forwards; }
+
+    /* =========================================================================
+       7. EMOTION TOOLKIT
+       ========================================================================= */
+    .breath-wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.35rem;
+    }
+
+    .breath-stage {
+      position: relative;
+      width: 248px;
+      height: 248px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .breath-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px dashed var(--sage-border);
+      background: rgba(232, 241, 236, 0.55);
+      pointer-events: none;
+    }
+    .breath-circle {
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #FFFFFF, #D8ECE1 70%, #BDD9CA 100%);
+      border: 1px solid var(--sage-border);
+      box-shadow: 0 12px 30px rgba(59, 106, 84, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 4s ease-in-out;
+      transform: scale(0.76);
+      user-select: none;
+    }
+    .breath-phase-label { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 700; color: var(--sage); }
+    .breath-count { font-family: var(--font-serif); font-size: 2.7rem; font-weight: 700; line-height: 1.05; color: var(--text-main); }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+      width: 100%;
+    }
+    .phase-pill {
+      padding: 0.55rem 0.3rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .phase-pill.active { background: var(--sage); border-color: var(--sage); color: #FFFFFF; }
+
+    .progress-card {
+      background: var(--sky-soft);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.2rem;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: #FFFFFF;
+      border: 1px solid var(--sky-border);
+      overflow: hidden;
+      margin-top: 0.45rem;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sky), var(--sage));
+      transition: width 0.25s ease;
+    }
+
+    .grounding-item {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .grounding-row { display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer; }
+    .grounding-row input[type="checkbox"] { width: 21px; height: 21px; margin-top: 0.15rem; accent-color: var(--sage); cursor: pointer; flex-shrink: 0; }
+
+    .venting-box {
+      width: 100%;
+      min-height: 190px;
+      padding: 1.15rem;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--lavender-border);
+      background: var(--bg-ivory);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+    .venting-box:focus { background: var(--surface); border-color: var(--lavender); }
+    .venting-dissolve { animation: dissolveFade 1.15s ease forwards; }
+    @keyframes dissolveFade {
+      0% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0px); }
+      55% { opacity: 0.42; transform: translateY(-8px) scale(0.98); filter: blur(3px); }
+      100% { opacity: 0; transform: translateY(-20px) scale(0.94); filter: blur(8px); }
+    }
+
+    /* =========================================================================
+       8. KONSELING ANONIM & PANEL KONSELOR
+       ========================================================================= */
+    .cloud-banner {
+      margin-bottom: 1.3rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.86rem;
+    }
+    .cloud-banner.ready { background: var(--sage-soft); border-color: var(--sage-border); color: var(--sage-dark); }
+    .cloud-banner.connecting { background: var(--sky-soft); border-color: var(--sky-border); color: var(--sky-dark); }
+    .cloud-banner.error { background: var(--terra-soft); border-color: var(--terra-border); color: #7C422D; }
+
+    .ticket-confirm {
+      background: var(--lavender-soft);
+      border: 1.5px solid var(--lavender-border);
+      border-radius: var(--radius-xl);
+      padding: 1.45rem;
       display: flex;
       flex-direction: column;
       gap: 0.95rem;
     }
-
-    .ticket-code-row {
+    .ticket-code-box {
       background: var(--surface);
-      border: 1px solid var(--border-lavender);
+      border: 1px solid var(--lavender-border);
       border-radius: var(--radius-md);
-      padding: 0.8rem 1rem;
+      padding: 0.85rem 1rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.65rem;
     }
-
     .ticket-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.12rem;
       font-weight: 800;
-      font-size: 1.18rem;
       color: var(--lavender);
       letter-spacing: 0.04em;
-    }
-
-    details.json-box {
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      overflow: hidden;
-    }
-
-    details.json-box summary {
-      padding: 0.75rem 1rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    details.json-box pre {
-      background: #1F2B26;
-      color: #CBE7D8;
-      padding: 0.9rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.74rem;
-      overflow-x: auto;
-      white-space: pre-wrap;
       word-break: break-all;
     }
 
-    .decrypted-message {
+    .ticket-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .ticket-msg {
       background: var(--bg-ivory);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.62;
+    }
+    .ticket-reply {
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.62;
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
       padding: 1rem;
-      font-size: 0.93rem;
-      white-space: pre-line;
-      line-height: 1.65;
+      text-align: center;
+    }
+    .kpi-val { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 700; color: var(--text-main); line-height: 1.1; }
+    .kpi-label { font-size: 0.76rem; font-weight: 600; color: var(--text-muted); margin-top: 0.25rem; }
+
+    .chip-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .chip-btn.active { background: var(--lavender); border-color: var(--lavender); color: #FFFFFF; }
+
+    .uid-box {
+      background: #1F2924;
+      color: #D2EBDC;
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      word-break: break-all;
     }
 
     /* =========================================================================
-       9. MODUL 3: SELF-SCREENING
+       9. SELF-SCREENING
        ========================================================================= */
-    .screening-bar {
+    .screening-sticky {
       position: sticky;
       top: 74px;
       z-index: 30;
       background: rgba(251, 249, 245, 0.95);
       backdrop-filter: blur(8px);
-      border: 1px solid var(--border-sky);
+      border: 1px solid var(--sky-border);
       border-radius: var(--radius-md);
       padding: 0.9rem 1.1rem;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.3rem;
       box-shadow: var(--shadow-sm);
     }
 
     .q-card {
       background: var(--surface);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 1.25rem;
       margin-bottom: 0.95rem;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .q-card.highlight-missing {
-      border-color: var(--terracotta);
-      box-shadow: 0 0 0 3px rgba(179, 107, 80, 0.16);
-    }
-
-    .q-head {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
-      margin-bottom: 0.9rem;
-    }
-
+    .q-card.missing { border-color: var(--terra); box-shadow: 0 0 0 3px rgba(179, 107, 80, 0.16); }
+    .q-head { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.9rem; }
     .q-num {
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      background: var(--surface-sky);
+      background: var(--sky-soft);
       color: var(--sky);
       font-size: 0.8rem;
       font-weight: 800;
@@ -1074,104 +849,70 @@
       justify-content: center;
       flex-shrink: 0;
     }
+    .q-title { font-family: var(--font-serif); font-size: 1.02rem; font-weight: 700; }
 
-    .q-text {
-      font-family: var(--font-serif);
-      font-size: 1.03rem;
-      font-weight: 700;
-    }
-
-    .q-opts {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.55rem;
-    }
-
-    .q-opt {
-      position: relative;
-      display: block;
-      cursor: pointer;
-    }
-
-    .q-opt input {
-      position: absolute;
-      opacity: 0;
-      width: 1px;
-      height: 1px;
-    }
-
+    .q-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem; }
+    .q-opt { position: relative; display: block; cursor: pointer; }
+    .q-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
     .q-opt span {
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      min-height: 46px;
-      padding: 0.6rem 0.5rem;
+      min-height: 45px;
+      padding: 0.55rem 0.45rem;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border);
       background: var(--bg-ivory);
       color: var(--text-secondary);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       transition: all 0.18s ease;
     }
-
-    .q-opt input:checked + span {
-      background: var(--sky);
-      border-color: var(--sky);
-      color: #FFFFFF;
-    }
+    .q-opt input:checked + span { background: var(--sky); border-color: var(--sky); color: #FFFFFF; }
 
     /* =========================================================================
-       10. MODAL KUSTOM, TOAST & FOOTER
+       10. MODALS, TOAST & FOOTER
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(35, 48, 42, 0.45);
+      background: rgba(35, 42, 37, 0.46);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 1rem;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
       background: var(--surface);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border);
       border-radius: var(--radius-xl);
-      padding: 1.6rem;
-      max-width: 430px;
+      padding: 1.55rem;
       width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
       box-shadow: var(--shadow-lg);
       display: flex;
       flex-direction: column;
       gap: 1rem;
     }
 
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.6rem;
-    }
-
-    .toast-wrap {
+    .toast-stack {
       position: fixed;
       bottom: 1.25rem;
       right: 1.25rem;
-      z-index: 250;
+      z-index: 260;
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
-      max-width: 340px;
+      max-width: 350px;
       width: calc(100% - 2.5rem);
       pointer-events: none;
     }
-
     .toast {
       pointer-events: auto;
       padding: 0.82rem 1.05rem;
@@ -1187,73 +928,40 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
     .toast.info { background: var(--lavender); }
-    .toast.error { background: var(--terracotta); }
+    .toast.error { background: var(--terra); }
 
     footer {
       background: var(--surface-soft);
-      border-top: 1px solid var(--border-soft);
-      padding: 2.25rem 0 1.75rem;
+      border-top: 1px solid var(--border);
+      padding: 2.2rem 0 1.75rem;
       margin-top: auto;
       position: relative;
       z-index: 2;
     }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      align-items: flex-start;
-    }
-
-    .footer-link-btn {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      padding: 0.2rem 0;
-      min-height: 36px;
-    }
-    .footer-link-btn:hover { color: var(--sage); }
-
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 1.4rem; }
+    .footer-link { font-size: 0.88rem; color: var(--text-secondary); padding: 0.2rem 0; min-height: 36px; text-align: left; }
+    .footer-link:hover { color: var(--sage); }
     .footer-bottom {
-      padding-top: 1.2rem;
-      border-top: 1px solid var(--border-soft);
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
       font-size: 0.8rem;
       color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
     }
 
-    /* Utilitas Layout */
-    .stack-sm { display: flex; flex-direction: column; gap: 0.6rem; }
-    .stack-md { display: flex; flex-direction: column; gap: 1.1rem; }
-    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem; }
-    .text-sm { font-size: 0.88rem; }
-    .text-xs { font-size: 0.79rem; }
-    .text-secondary { color: var(--text-secondary); }
-    .text-muted { color: var(--text-muted); }
-
-    /* Responsif */
     @media (min-width: 640px) {
-      .hero { padding: 3rem 2.75rem; }
+      .hero { padding: 2.75rem 2.5rem; }
       .tab-bar { grid-template-columns: repeat(3, 1fr); }
       .q-opts { grid-template-columns: repeat(4, 1fr); }
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 820px) {
+      .hero { grid-template-columns: 1.35fr 0.65fr; }
       .grid-3 { grid-template-columns: repeat(3, 1fr); }
       .two-col { grid-template-columns: 1.2fr 0.8fr; }
-      .two-col.alt { grid-template-columns: 0.85fr 1.15fr; }
-      .footer-grid { grid-template-columns: 1.4fr 1fr 1.2fr; }
+      .footer-grid { grid-template-columns: 1.35fr 0.85fr 1.2fr; }
     }
 
-    @media (min-width: 900px) {
+    @media (min-width: 940px) {
       .nav-desktop { display: flex; }
       .nav-toggle { display: none; }
       .mobile-menu { display: none !important; }
@@ -1262,21 +970,48 @@
 </head>
 <body>
 
-  <!-- Ornamen latar dekoratif -->
-  <div class="bg-ornament bg-ornament-1" aria-hidden="true"></div>
-  <div class="bg-ornament bg-ornament-2" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
-  <!-- Toast Container -->
-  <div id="toast-container" class="toast-wrap" aria-live="polite"></div>
+  <!-- TOAST -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
 
-  <!-- Modal Konfirmasi Kustom (Hapus Tiket) -->
-  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+  <!-- MODAL BALAS TIKET (KONSELOR) -->
+  <div id="reply-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reply-modal-title">
     <div class="modal-card">
-      <h3 id="confirm-title" style="font-size: 1.2rem;">Konfirmasi Hapus</h3>
-      <p id="confirm-message" class="text-sm text-secondary"></p>
-      <div class="modal-actions">
-        <button type="button" id="confirm-cancel-btn" class="btn btn-ghost btn-sm">Batal</button>
-        <button type="button" id="confirm-ok-btn" class="btn btn-danger btn-sm">Ya, Hapus</button>
+      <div class="row-between">
+        <div>
+          <h3 id="reply-modal-title" style="font-size: 1.25rem;">Balas Tiket Konseling</h3>
+          <p id="reply-modal-meta" class="text-xs text-muted"></p>
+        </div>
+        <button type="button" id="reply-modal-close" class="btn btn-ghost btn-sm" aria-label="Tutup modal">Tutup</button>
+      </div>
+      <div class="stack-xs">
+        <span class="text-xs" style="font-weight: 700; color: var(--text-sec);">Pesan Siswa:</span>
+        <div id="reply-modal-student-msg" class="ticket-msg"></div>
+      </div>
+      <form id="reply-modal-form" class="stack-sm">
+        <div class="form-group">
+          <label for="reply-modal-textarea" class="form-label">Balasan Konselor Sebaya</label>
+          <textarea id="reply-modal-textarea" class="form-textarea" maxlength="5000" required placeholder="Tuliskan respons empatik, hangat, dan suportif..."></textarea>
+          <span id="reply-char-count" class="text-xs text-muted">0 / 5000</span>
+        </div>
+        <div class="row-wrap" style="justify-content: flex-end;">
+          <button type="button" id="reply-modal-cancel" class="btn btn-ghost btn-sm">Batal</button>
+          <button type="submit" id="reply-modal-save" class="btn btn-primary btn-sm">Simpan Balasan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI HAPUS -->
+  <div id="delete-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-card" style="max-width: 420px;">
+      <h3 id="delete-modal-title" style="font-size: 1.2rem;">Hapus Tiket Ini?</h3>
+      <p id="delete-modal-text" class="text-sm text-sec"></p>
+      <div class="row-wrap" style="justify-content: flex-end;">
+        <button type="button" id="delete-modal-cancel" class="btn btn-ghost btn-sm">Batal</button>
+        <button type="button" id="delete-modal-confirm" class="btn btn-danger btn-sm">Ya, Hapus</button>
       </div>
     </div>
   </div>
@@ -1285,61 +1020,71 @@
   <header class="navbar">
     <div class="container navbar-inner">
       <button type="button" class="brand" data-nav="beranda" aria-label="Beranda PIK-R Adhipraba Garlic">
-        <div class="brand-mark" aria-hidden="true">
+        <span class="brand-mark" aria-hidden="true">
           <svg class="icon" viewBox="0 0 24 24">
             <path d="M12 21V9" />
             <path d="M12 13C8 13 5 10 5 6c4 0 7 3 7 7Z" />
             <path d="M12 11c4 0 7-3 7-7-4 0-7 3-7 7Z" />
           </svg>
-        </div>
-        <div>
-          <span class="brand-name" data-bind="orgName">PIK-R Adhipraba Garlic</span>
-          <span class="brand-sub" data-bind="tagline">Ruang Aman, Tenang &amp; Terjaga untuk Remaja</span>
-        </div>
+        </span>
+        <span>
+          <span class="brand-title">PIK-R Adhipraba Garlic</span>
+          <span class="brand-sub">Pusat Informasi &amp; Konseling Remaja</span>
+        </span>
       </button>
 
       <nav class="nav-desktop" aria-label="Navigasi Utama">
-        <button type="button" class="nav-item active" data-nav="beranda">Beranda</button>
-        <button type="button" class="nav-item" data-nav="toolkit">Toolkit</button>
-        <button type="button" class="nav-item" data-nav="konseling">Konseling</button>
-        <button type="button" class="nav-item" data-nav="screening">Screening</button>
+        <button type="button" class="nav-link active" data-nav="beranda">Beranda</button>
+        <button type="button" class="nav-link" data-nav="toolkit">Emotion Toolkit</button>
+        <button type="button" class="nav-link" data-nav="konseling">Konseling Anonim</button>
+        <button type="button" class="nav-link" data-nav="screening">Self-Screening</button>
       </nav>
 
       <button type="button" id="nav-toggle-btn" class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
-        <svg id="icon-hamburger" class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <svg id="icon-close" class="icon hidden" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        <svg id="icon-menu" class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg id="icon-x" class="icon hidden" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
     <div id="mobile-menu" class="mobile-menu" aria-label="Navigasi Mobile">
-      <button type="button" class="mobile-nav-item active" data-nav="beranda">Beranda</button>
-      <button type="button" class="mobile-nav-item" data-nav="toolkit">Emotion Toolkit</button>
-      <button type="button" class="mobile-nav-item" data-nav="konseling">Konseling Anonim</button>
-      <button type="button" class="mobile-nav-item" data-nav="screening">Self-Screening Mandiri</button>
+      <button type="button" class="mobile-link active" data-nav="beranda">Beranda</button>
+      <button type="button" class="mobile-link" data-nav="toolkit">Emotion Toolkit</button>
+      <button type="button" class="mobile-link" data-nav="konseling">Konseling Anonim</button>
+      <button type="button" class="mobile-link" data-nav="screening">Self-Screening</button>
     </div>
   </header>
 
-  <!-- ==================== KONTEN UTAMA (SPA) ==================== -->
+  <!-- ==================== MAIN SPA ==================== -->
   <main class="container">
 
     <!-- ==================== 1. BERANDA ==================== -->
     <section id="page-beranda" class="page active">
       <div class="hero">
-        <span class="badge">Pusat Informasi dan Konseling Remaja</span>
-        <h1 class="hero-title">
-          Ruang Aman untuk <span>Bernapas</span>, Bercerita, dan Mengenal Diri.
-        </h1>
-        <p class="hero-desc">
-          Selamat datang di halaman resmi <strong data-bind="orgName">PIK-R Adhipraba Garlic</strong>. Saat pikiran terasa penuh dengan aktivitas sekolah, pertemanan, atau keluarga, kamu selalu bisa mengambil jeda dengan tenang dan terjaga.
-        </p>
-        <div class="hero-actions">
-          <button type="button" class="btn btn-primary" data-nav="toolkit">
-            Buka Emotion Toolkit
-          </button>
-          <button type="button" class="btn btn-secondary" data-nav="konseling">
-            Konseling Anonim
-          </button>
+        <div class="stack-md">
+          <span class="badge" style="align-self: flex-start;">Ruang Aman Remaja</span>
+          <h1 class="hero-title">Tenang, didengar, dan bertumbuh bersama <span>PIK-R Adhipraba Garlic</span>.</h1>
+          <p class="hero-desc">
+            Ketika beban sekolah, pertemanan, atau keluarga terasa menumpuk, ambil jeda sejenak di sini. Semua perasaanmu valid dan kamu tidak harus melewatinya sendirian.
+          </p>
+          <div class="row-wrap">
+            <button type="button" class="btn btn-primary" data-nav="toolkit">Buka Emotion Toolkit</button>
+            <button type="button" class="btn btn-secondary" data-nav="konseling">Mulai Konseling Anonim</button>
+          </div>
         </div>
+
+        <aside class="cloud-card" aria-live="polite">
+          <div class="row-between">
+            <span class="text-xs" style="font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em;">Status Layanan Cloud</span>
+            <span id="home-cloud-badge" class="badge sky">
+              <span class="status-dot pulse"></span>
+              <span id="home-cloud-label">Menghubungkan...</span>
+            </span>
+          </div>
+          <p id="home-cloud-desc" class="text-sm text-sec">
+            Memeriksa koneksi aman ke Firebase Authentication dan Cloud Firestore.
+          </p>
+          <button type="button" id="home-cloud-retry" class="btn btn-ghost btn-sm hidden">Coba Hubungkan Ulang</button>
+        </aside>
       </div>
 
       <div class="grid-3">
@@ -1349,74 +1094,74 @@
               <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M9.6 4.6A2 2 0 1 1 11 8H2m10.6 11.4A2 2 0 1 0 14 16H2m15.7-8.3A2.5 2.5 0 1 1 19.5 12H2"/></svg>
             </div>
             <h3>Emotion Toolkit</h3>
-            <p>Latihan Box Breathing 4-4-4-4, checklist Grounding 5-4-3-2-1, dan Venting Box privat tanpa penyimpanan.</p>
+            <p class="text-sm text-sec">Latihan Box Breathing 4-4-4-4, checklist Grounding 5-4-3-2-1, dan Venting Box privat tanpa penyimpanan.</p>
           </div>
-          <div class="module-link-row">
-            <span>Buka Modul</span>
+          <div class="module-footer">
+            <span>Buka Toolkit</span>
             <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </div>
         </button>
 
-        <button type="button" class="module-card lavender-card" data-nav="konseling">
+        <button type="button" class="module-card lav" data-nav="konseling">
           <div>
             <div class="module-icon lavender">
-              <svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             </div>
             <h3>Konseling Anonim</h3>
-            <p>Tulis pesan tanpa nama asli yang dienkripsi langsung di browser memakai AES-256-GCM dan PIN rahasia tiket.</p>
+            <p class="text-sm text-sec">Kirim curhat tanpa nama asli ke layanan konselor sebaya PIK-R melalui Firebase Cloud dan pantau balasannya.</p>
           </div>
-          <div class="module-link-row">
+          <div class="module-footer">
             <span>Mulai Bercerita</span>
             <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </div>
         </button>
 
-        <button type="button" class="module-card sky-card" data-nav="screening">
+        <button type="button" class="module-card sky" data-nav="screening">
           <div>
             <div class="module-icon sky">
               <svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             </div>
             <h3>Self-Screening Stres</h3>
-            <p>8 pertanyaan refleksi ringan untuk mengenali kondisi emosionalmu dalam dua minggu terakhir secara mandiri.</p>
+            <p class="text-sm text-sec">8 pertanyaan refleksi mandiri untuk mengenali tingkat stres dua minggu terakhir beserta saran lembut.</p>
           </div>
-          <div class="module-link-row">
-            <span>Mulai Refleksi</span>
+          <div class="module-footer">
+            <span>Mulai Screening</span>
             <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </div>
         </button>
       </div>
 
-      <div class="privacy-section card">
-        <div class="stack-sm" style="margin-bottom: 1.25rem;">
-          <h2 style="font-size: 1.45rem;">Prinsip Privasi &amp; Keamanan</h2>
-          <p class="text-sm text-secondary">Dirancang agar setiap pengguna merasa tenang saat mengakses layanan dukungan sebaya.</p>
+      <section class="privacy-strip">
+        <div class="stack-xs" style="margin-bottom: 1.15rem;">
+          <h2 style="font-size: 1.4rem;">Transparansi Privasi &amp; Keamanan</h2>
+          <p class="text-sm text-sec">Layanan dirancang untuk melindungi kerahasiaan siswa dengan jelas dan jujur.</p>
         </div>
         <div class="grid-3">
-          <div class="privacy-box">
-            <h3 style="font-size: 1.05rem;">Enkripsi AES-256-GCM</h3>
-            <p class="text-sm text-secondary">Pesan konseling dienkripsi di perangkat memakai Web Crypto API (PBKDF2 SHA-256 210.000 iterasi) sebelum disimpan.</p>
+          <div class="privacy-item">
+            <h3 style="font-size: 1.02rem;">Pengiriman HTTPS/TLS</h3>
+            <p class="text-sm text-sec">Seluruh data yang dikirim antara browser dan server Firebase terlindungi enkripsi jalur komunikasi HTTPS/TLS.</p>
           </div>
-          <div class="privacy-box">
-            <h3 style="font-size: 1.05rem;">Tanpa Pelacakan Identitas</h3>
-            <p class="text-sm text-secondary">Tidak meminta nama asli, alamat rumah, ataupun nomor telepon untuk menjaga anonimitas pengguna.</p>
+          <div class="privacy-item">
+            <h3 style="font-size: 1.02rem;">Akses Database Terkunci</h3>
+            <p class="text-sm text-sec">Dijaga melalui <strong>Firebase Authentication + Firestore Security Rules</strong> sehingga hanya pengirim sesi dan konselor terdaftar yang dapat membaca tiket.</p>
           </div>
-          <div class="privacy-box">
-            <h3 style="font-size: 1.05rem;">Penyimpanan Lokal Transparan</h3>
-            <p class="text-sm text-secondary">Data tiket saat ini disimpan secara lokal di perangkat hingga tahap integrasi Firebase Cloud diaktifkan.</p>
+          <div class="privacy-item">
+            <h3 style="font-size: 1.02rem;">Bukan Layanan Darurat</h3>
+            <p class="text-sm text-sec">Untuk situasi mendesak atau krisis, segera hubungi langsung <strong>Pembina PIK-R, Guru BK, orang tua/wali, atau orang dewasa tepercaya</strong>.</p>
           </div>
         </div>
-      </div>
+      </section>
     </section>
 
-    <!-- ==================== 2. MODUL 1: EMOTION TOOLKIT ==================== -->
+    <!-- ==================== 2. EMOTION TOOLKIT ==================== -->
     <section id="page-toolkit" class="page">
       <div class="page-header">
         <div>
           <span class="badge">Modul 1 · Emotion Toolkit</span>
           <h1 class="page-title">Latihan Tenang &amp; Regulasi Emosi</h1>
-          <p class="page-subtitle">Pilih metode relaksasi yang paling nyaman untuk membantumu kembali hadir dan tenang.</p>
+          <p class="page-sub">Seluruh alat relaksasi di bawah ini bekerja penuh di perangkatmu, bahkan saat sedang offline.</p>
         </div>
-        <button type="button" class="btn btn-ghost btn-sm" data-nav="beranda">← Kembali ke Beranda</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-nav="beranda">← Kembali</button>
       </div>
 
       <div class="tab-bar" role="tablist">
@@ -1425,240 +1170,289 @@
         <button type="button" class="tab-btn" role="tab" data-toolkit-tab="venting">Venting Box</button>
       </div>
 
-      <!-- Tab A: Box Breathing -->
+      <!-- Box Breathing -->
       <div id="toolkit-panel-breathing" class="tab-panel active card">
-        <div class="breathing-wrap">
+        <div class="breath-wrap">
           <div>
             <h2 style="font-size: 1.4rem;">Pernapasan Kotak 4-4-4-4</h2>
-            <p class="text-sm text-secondary">Ikuti irama lingkaran. Setiap fase berlangsung 4 detik secara berulang.</p>
+            <p class="text-sm text-sec">Ikuti gerak lingkaran. Setiap fase berlangsung 4 detik untuk membantu menenangkan ritme napas.</p>
           </div>
-
           <div class="breath-stage">
-            <div class="breath-outline"></div>
+            <div class="breath-ring"></div>
             <div id="breath-circle" class="breath-circle">
-              <span id="breath-label" class="breath-label">Siap Mulai</span>
-              <span id="breath-sec" class="breath-sec">4</span>
+              <span id="breath-label" class="breath-phase-label">Siap Mulai</span>
+              <span id="breath-sec" class="breath-count">4</span>
             </div>
           </div>
-
-          <div class="phase-row">
-            <div class="phase-step" data-phase="0">1. Tarik (4d)</div>
-            <div class="phase-step" data-phase="1">2. Tahan (4d)</div>
-            <div class="phase-step" data-phase="2">3. Hembus (4d)</div>
-            <div class="phase-step" data-phase="3">4. Tahan (4d)</div>
+          <div class="phase-grid">
+            <div class="phase-pill" data-phase="0">Tarik (4d)</div>
+            <div class="phase-pill" data-phase="1">Tahan (4d)</div>
+            <div class="phase-pill" data-phase="2">Hembus (4d)</div>
+            <div class="phase-pill" data-phase="3">Tahan (4d)</div>
           </div>
-
-          <div class="breath-controls">
-            <button type="button" id="breath-start-btn" class="btn btn-primary">Mulai</button>
-            <button type="button" id="breath-pause-btn" class="btn btn-secondary" disabled>Jeda</button>
-            <button type="button" id="breath-reset-btn" class="btn btn-ghost">Reset</button>
-            <span class="badge">Siklus Selesai: <strong id="breath-cycles">0</strong></span>
+          <div class="row-wrap" style="justify-content: center;">
+            <button type="button" id="breath-start" class="btn btn-primary">Mulai</button>
+            <button type="button" id="breath-pause" class="btn btn-secondary" disabled>Jeda</button>
+            <button type="button" id="breath-reset" class="btn btn-ghost">Reset</button>
+            <span class="badge">Siklus: <strong id="breath-cycles">0</strong></span>
           </div>
         </div>
       </div>
 
-      <!-- Tab B: Grounding 5-4-3-2-1 -->
+      <!-- Grounding 5-4-3-2-1 -->
       <div id="toolkit-panel-grounding" class="tab-panel card">
         <div class="row-between" style="margin-bottom: 1rem;">
           <div>
             <h2 style="font-size: 1.4rem;">Checklist Grounding 5-4-3-2-1</h2>
-            <p class="text-sm text-secondary">Sadari sekitarmu melalui lima panca indra. Catatan bersifat opsional dan tidak disimpan.</p>
+            <p class="text-sm text-sec">Sadari lima indra di sekitarmu. Catatan bersifat opsional dan tidak disimpan.</p>
           </div>
-          <button type="button" id="grounding-reset-btn" class="btn btn-ghost btn-sm">Reset Checklist</button>
+          <button type="button" id="grounding-reset" class="btn btn-ghost btn-sm">Reset</button>
         </div>
-
-        <div class="progress-box">
-          <div class="progress-meta">
+        <div class="progress-card">
+          <div class="row-between text-sm" style="font-weight: 700;">
             <span>Progres Latihan</span>
-            <span id="grounding-pct" style="color: var(--sky);">0% (0 / 5)</span>
+            <span id="grounding-pct" style="color: var(--sky);">0 / 5 (0%)</span>
           </div>
-          <div class="progress-track">
-            <div id="grounding-fill" class="progress-fill"></div>
-          </div>
+          <div class="progress-track"><div id="grounding-fill" class="progress-fill"></div></div>
         </div>
-
-        <div id="grounding-list" class="grounding-list"></div>
-
-        <div id="grounding-complete" class="callout callout-sage hidden" style="margin-top: 1rem;">
-          <span>Selesai. Kamu telah menyelesaikan seluruh langkah grounding dan kembali hadir di momen ini.</span>
+        <div id="grounding-list" class="stack-sm"></div>
+        <div id="grounding-done" class="callout callout-sage hidden" style="margin-top: 1rem;">
+          <span>Kamu telah menyelesaikan seluruh langkah grounding. Tarik napas pelan dan rasakan kakimu berpijak dengan aman.</span>
         </div>
       </div>
 
-      <!-- Tab C: Venting Box -->
+      <!-- Venting Box -->
       <div id="toolkit-panel-venting" class="tab-panel card">
         <div class="stack-md" style="max-width: 720px; margin: 0 auto;">
           <div>
             <h2 style="font-size: 1.4rem;">Venting Box Privat</h2>
-            <p class="text-sm text-secondary">Tuliskan apa saja yang terasa membebani. Pesan ini <strong>tidak pernah disimpan</strong> di perangkat maupun server.</p>
+            <p class="text-sm text-sec">Tuliskan beban pikiranmu di sini. Teks <strong>tidak disimpan dan tidak dikirim ke mana pun</strong>.</p>
           </div>
-
-          <textarea id="venting-input" class="venting-textarea" placeholder="Tulis bebas apa pun yang sedang kamu rasakan..."></textarea>
-
+          <textarea id="venting-input" class="venting-box" placeholder="Luapkan perasaanmu secara bebas di sini..."></textarea>
           <div class="row-between">
-            <span class="text-xs text-muted">Akan terhapus sepenuhnya saat dilepaskan.</span>
-            <button type="button" id="venting-release-btn" class="btn btn-lavender">Lepaskan &amp; Hapus</button>
+            <span class="text-xs text-muted">Seluruh tulisan akan lenyap saat tombol diklik.</span>
+            <button type="button" id="venting-release" class="btn btn-lavender">Lepaskan / Hapus Emosi</button>
           </div>
-
-          <div id="venting-message" class="callout callout-sage hidden">
-            <span>Tulisanmu telah dilepaskan dan dihapus sepenuhnya. Tarik napas pelan, kamu sudah berusaha sebaik mungkin hari ini.</span>
+          <div id="venting-affirmed" class="callout callout-sage hidden">
+            <span>Tulisanmu telah dilepaskan sepenuhnya. Terima kasih sudah memberi ruang bagi dirimu sendiri hari ini.</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 3. MODUL 2: KONSELING ANONIM ==================== -->
+    <!-- ==================== 3. KONSELING ANONIM ==================== -->
     <section id="page-konseling" class="page">
       <div class="page-header">
         <div>
-          <span class="badge lavender">Modul 2 · Konseling Anonim Terenkripsi</span>
-          <h1 class="page-title">Ruang Cerita Terenkripsi AES-256-GCM</h1>
-          <p class="page-subtitle">Versi ini menyimpan tiket terenkripsi secara lokal di perangkat (siap disambungkan ke Firebase Firestore pada tahap integrasi cloud).</p>
+          <span class="badge lavender">Modul 2 · Konseling Anonim</span>
+          <h1 class="page-title">Layanan Konseling Sebaya Terhubung Cloud</h1>
+          <p class="page-sub">Kirim pesan anonim dengan kode tiket acak dan baca balasan langsung dari konselor resmi PIK-R Adhipraba Garlic.</p>
         </div>
-        <button type="button" class="btn btn-ghost btn-sm" data-nav="beranda">← Kembali ke Beranda</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-nav="beranda">← Kembali</button>
       </div>
 
-      <div id="crypto-notice" class="callout callout-warn hidden" style="margin-bottom: 1.25rem;">
-        <span>
-          <strong>Pemberitahuan Enkripsi:</strong> Fitur enkripsi <strong>AES-256-GCM (Web Crypto API)</strong> membutuhkan konteks aman seperti <strong>HTTPS</strong> (GitHub Pages) atau <strong>localhost</strong>. Seluruh tombol, menu, Emotion Toolkit, dan Self-Screening tetap berjalan penuh.
-        </span>
+      <div id="cloud-banner" class="cloud-banner connecting" role="status">
+        <div class="row-wrap">
+          <span class="status-dot pulse" id="cloud-banner-dot"></span>
+          <span id="cloud-banner-text">Menghubungkan ke layanan Firebase Cloud...</span>
+        </div>
+        <button type="button" id="cloud-retry-btn" class="btn btn-ghost btn-sm hidden">Coba Lagi</button>
       </div>
 
-      <div class="tab-bar cols-2" role="tablist">
-        <button type="button" class="tab-btn lavender active" role="tab" data-konseling-tab="kirim">Kirim Curhat</button>
-        <button type="button" class="tab-btn lavender" role="tab" data-konseling-tab="cek">Cek Balasan &amp; Status</button>
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn lav active" role="tab" data-konseling-tab="kirim">Kirim Curhat</button>
+        <button type="button" class="tab-btn lav" role="tab" data-konseling-tab="cek">Cek Balasan</button>
+        <button type="button" class="tab-btn lav" role="tab" data-konseling-tab="konselor">Panel Konselor</button>
       </div>
 
-      <!-- Tab Kirim Curhat -->
+      <!-- TAB 1: KIRIM CURHAT -->
       <div id="konseling-panel-kirim" class="tab-panel active">
         <div class="two-col">
           <form id="curhat-form" class="card stack-md">
-            <h2 style="font-size: 1.3rem;">Tulis Pesan Anonim</h2>
+            <h2 style="font-size: 1.3rem;">Kirim Pesan Anonim</h2>
 
             <div class="form-group">
-              <label for="curhat-category" class="form-label">Kategori</label>
-              <select id="curhat-category" class="form-select">
+              <label for="curhat-category" class="form-label">Kategori Topik</label>
+              <select id="curhat-category" class="form-select" required>
                 <option value="Akademik & Sekolah">Akademik &amp; Sekolah</option>
-                <option value="Pertemanan & Sosial">Pertemanan &amp; Sosial</option>
-                <option value="Keluarga">Keluarga</option>
-                <option value="Kesehatan Emosional">Kesehatan Emosional</option>
+                <option value="Pertemanan & Pergaulan">Pertemanan &amp; Pergaulan</option>
+                <option value="Keluarga & Rumah">Keluarga &amp; Rumah</option>
+                <option value="Perasaan & Stres">Perasaan &amp; Stres</option>
+                <option value="Relasi Sehat">Relasi Sehat</option>
+                <option value="Rencana Masa Depan / GenRe">Rencana Masa Depan / GenRe</option>
                 <option value="Lainnya">Lainnya</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="curhat-text" class="form-label">Pesan</label>
-              <textarea id="curhat-text" class="form-textarea" required placeholder="Ceritakan apa yang sedang kamu rasakan..."></textarea>
-            </div>
-
-            <div class="form-group">
-              <label for="curhat-pin" class="form-label">PIN Rahasia Tiket (minimal 6 karakter)</label>
-              <div class="password-wrap">
-                <input type="password" id="curhat-pin" class="form-input" minlength="6" required autocomplete="new-password" placeholder="Buat PIN rahasia untuk membuka tiketmu" />
-                <button type="button" class="eye-btn" data-toggle-pass="curhat-pin" aria-label="Tampilkan atau sembunyikan PIN">
-                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
+              <label for="curhat-message" class="form-label">Pesan Curhat</label>
+              <textarea id="curhat-message" class="form-textarea" maxlength="5000" required placeholder="Ceritakan apa yang sedang kamu rasakan..."></textarea>
+              <div class="row-between">
+                <span class="text-xs text-muted">Hindari menulis nama asli, alamat rumah, atau password.</span>
+                <span id="curhat-char-count" class="text-xs text-muted">0 / 5000</span>
               </div>
             </div>
 
-            <label class="checkbox-label">
-              <input type="checkbox" id="curhat-privacy-check" required />
-              <span>Saya tidak menuliskan nama asli, alamat, nomor HP, atau data pribadi sensitif di dalam pesan ini.</span>
-            </label>
+            <div id="curhat-alert" class="callout callout-terra hidden"></div>
 
-            <div id="curhat-error" class="callout callout-warn hidden"></div>
-
-            <button type="submit" id="curhat-submit-btn" class="btn btn-lavender btn-block">Enkripsi &amp; Simpan Tiket</button>
+            <button type="submit" id="curhat-submit" class="btn btn-lavender btn-block">
+              <span id="curhat-submit-spinner" class="spinner hidden"></span>
+              <span id="curhat-submit-label">Kirim Curhat Anonim</span>
+            </button>
           </form>
 
           <div class="stack-md">
-            <div id="ticket-confirm-box" class="ticket-box hidden">
+            <div id="ticket-success-card" class="ticket-confirm hidden">
               <div class="row-between">
-                <span class="badge">Tersimpan Terenkripsi</span>
-                <span class="text-xs" style="color: var(--lavender); font-weight: 700;">AES-256-GCM</span>
+                <span class="badge">Berhasil Terkirim</span>
+                <span class="text-xs" style="color: var(--lavender); font-weight: 700;">Cloud Firestore</span>
               </div>
               <div>
-                <p class="text-xs text-secondary" style="font-weight: 700; margin-bottom: 0.35rem;">Kode Tiket Kamu:</p>
-                <div class="ticket-code-row">
-                  <span id="new-ticket-code" class="ticket-code">#PIKR-AG-000000</span>
-                  <button type="button" id="copy-code-btn" class="btn btn-lavender btn-sm">Salin Kode</button>
+                <p class="text-xs text-sec" style="font-weight: 700; margin-bottom: 0.35rem;">Kode Tiket Kamu:</p>
+                <div class="ticket-code-box">
+                  <span id="created-ticket-code" class="ticket-code">#PIKR-AG-00000000</span>
+                  <button type="button" id="copy-ticket-btn" class="btn btn-lavender btn-sm">Salin Kode</button>
                 </div>
               </div>
-              <p class="text-xs text-secondary">Simpan kode tiket dan PIN rahasiamu dengan baik. PIN tidak pernah disimpan sehingga pesan tidak bisa dipulihkan jika PIN hilang.</p>
-              <details class="json-box">
-                <summary><span>Lihat Paket Data Terenkripsi (JSON)</span><span>▾</span></summary>
-                <pre id="new-ticket-json"></pre>
-              </details>
+              <p class="text-xs text-sec">
+                Tiketmu telah disimpan aman. Untuk membaca balasan konselor nanti, buka tab <strong>Cek Balasan</strong> menggunakan browser yang sama (bukan mode Incognito).
+              </p>
+              <button type="button" id="shortcut-check-btn" class="btn btn-secondary btn-sm btn-block">Buka Tab Cek Balasan</button>
             </div>
 
-            <div class="callout callout-info">
+            <div class="callout callout-sky">
               <span>
-                <strong>Dukungan Sebaya Ringan:</strong> Layanan ini bukan layanan darurat seketika. Untuk situasi mendesak, segera hubungi Pembina PIK-R, Guru BK, orang tua/wali, atau orang dewasa tepercaya.
+                <strong>Pengingat Aman:</strong> Jangan menuliskan nama asli, alamat, nomor telepon, ataupun password. Untuk kondisi darurat seketika, hubungi langsung <strong>Pembina PIK-R, Guru BK, orang tua/wali, atau orang dewasa tepercaya</strong>.
               </span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Tab Cek Balasan & Status -->
-      <div id="konseling-panel-cek" class="tab-panel">
-        <div class="two-col alt">
-          <form id="check-form" class="card stack-md">
-            <h2 style="font-size: 1.3rem;">Buka Tiket Tersimpan</h2>
-            <p class="text-sm text-secondary">Masukkan kode tiket dan PIN rahasia yang kamu buat.</p>
+      <!-- TAB 2: CEK BALASAN -->
+      <div id="konseling-panel-cek" class="tab-panel stack-md">
+        <div class="callout callout-sky">
+          <span>Tiket terikat pada sesi anonim browser ini (non-Incognito) demi menjaga privasi agar tidak dapat dibaca orang lain.</span>
+        </div>
 
+        <div class="row-between">
+          <div style="flex: 1; min-width: 220px; max-width: 380px;">
+            <input type="text" id="student-filter-code" class="form-input" placeholder="Filter kode tiket (opsional)..." />
+          </div>
+          <button type="button" id="load-my-tickets-btn" class="btn btn-lavender btn-sm">Muat Tiket Saya</button>
+        </div>
+
+        <div id="student-tickets-container" class="stack-md">
+          <div class="card" style="text-align: center; padding: 2.25rem 1.25rem;">
+            <p class="text-sm text-sec">Tekan <strong>Muat Tiket Saya</strong> untuk melihat status dan balasan dari konselor.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: PANEL KONSELOR -->
+      <div id="konseling-panel-konselor" class="tab-panel stack-md">
+        <!-- View Login -->
+        <div id="counselor-login-view" class="card stack-md" style="max-width: 460px; margin: 0 auto;">
+          <div>
+            <span class="badge lavender">Akses Khusus Pengurus Resmi</span>
+            <h2 style="font-size: 1.4rem; margin-top: 0.5rem;">Masuk Panel Konselor</h2>
+            <p class="text-sm text-sec">Gunakan akun Email dan Password konselor terdaftar PIK-R Adhipraba Garlic.</p>
+          </div>
+
+          <form id="counselor-login-form" class="stack-sm">
             <div class="form-group">
-              <label for="check-code" class="form-label">Kode Tiket</label>
-              <input type="text" id="check-code" class="form-input" required placeholder="Contoh: #PIKR-AG-AB12CD" style="font-family: ui-monospace, monospace; text-transform: uppercase;" />
+              <label for="counselor-email" class="form-label">Email Konselor</label>
+              <input type="email" id="counselor-email" class="form-input" required autocomplete="email" placeholder="nama@domain.sch.id" />
             </div>
-
             <div class="form-group">
-              <label for="check-pin" class="form-label">PIN Rahasia Tiket</label>
+              <label for="counselor-password" class="form-label">Password</label>
               <div class="password-wrap">
-                <input type="password" id="check-pin" class="form-input" required autocomplete="off" placeholder="Masukkan PIN tiket" />
-                <button type="button" class="eye-btn" data-toggle-pass="check-pin" aria-label="Tampilkan atau sembunyikan PIN">
+                <input type="password" id="counselor-password" class="form-input" required autocomplete="current-password" placeholder="Masukkan password akun" />
+                <button type="button" id="toggle-counselor-pwd" class="eye-btn" aria-label="Tampilkan atau sembunyikan password">
                   <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                 </button>
               </div>
             </div>
-
-            <button type="submit" id="check-submit-btn" class="btn btn-lavender btn-block">Buka Tiket</button>
+            <div id="counselor-login-error" class="callout callout-terra hidden"></div>
+            <button type="submit" id="counselor-login-btn" class="btn btn-lavender btn-block">Masuk sebagai Konselor</button>
           </form>
 
-          <div id="check-result" class="card">
-            <div class="stack-sm" style="text-align: center; padding: 2rem 1rem;">
-              <strong style="color: var(--text-main);">Belum Ada Tiket Dibuka</strong>
-              <p class="text-sm text-secondary">Masukkan kode tiket dan PIN untuk mendekripsi serta memverifikasi integritas pesan secara lokal.</p>
+          <!-- Alert jika login berhasil tapi UID belum didaftarkan di collection counselors -->
+          <div id="counselor-uid-help" class="callout callout-amber hidden" style="flex-direction: column;">
+            <strong>Akun Belum Terdaftar di Koleksi <code>counselors</code></strong>
+            <p class="text-xs">Salin UID di bawah ini, lalu tambahkan sebagai <strong>Document ID</strong> di koleksi <code>counselors</code> pada Firebase Firestore Console.</p>
+            <div id="counselor-uid-value" class="uid-box"></div>
+            <button type="button" id="copy-uid-btn" class="btn btn-secondary btn-sm">Salin UID</button>
+          </div>
+        </div>
+
+        <!-- View Dashboard Konselor -->
+        <div id="counselor-dashboard-view" class="hidden stack-md">
+          <div class="card row-between">
+            <div>
+              <span class="badge">Konselor Aktif</span>
+              <p id="counselor-active-email" class="text-sm" style="font-weight: 700; margin-top: 0.3rem;"></p>
+            </div>
+            <div class="row-wrap">
+              <button type="button" id="counselor-refresh-btn" class="btn btn-secondary btn-sm">Muat Ulang</button>
+              <button type="button" id="counselor-logout-btn" class="btn btn-ghost btn-sm">Keluar</button>
             </div>
           </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div id="kpi-total" class="kpi-val">0</div>
+              <div class="kpi-label">Total Tiket</div>
+            </div>
+            <div class="kpi-card">
+              <div id="kpi-waiting" class="kpi-val" style="color: var(--amber);">0</div>
+              <div class="kpi-label">Menunggu</div>
+            </div>
+            <div class="kpi-card">
+              <div id="kpi-replied" class="kpi-val" style="color: var(--sage);">0</div>
+              <div class="kpi-label">Sudah Dibalas</div>
+            </div>
+          </div>
+
+          <div class="row-between">
+            <div class="row-wrap">
+              <button type="button" class="chip-btn active" data-cfilter="semua">Semua</button>
+              <button type="button" class="chip-btn" data-cfilter="menunggu">Menunggu</button>
+              <button type="button" class="chip-btn" data-cfilter="dibalas">Dibalas</button>
+            </div>
+            <div style="flex: 1; min-width: 210px; max-width: 340px;">
+              <input type="text" id="counselor-search" class="form-input" placeholder="Cari kode tiket atau kategori..." />
+            </div>
+          </div>
+
+          <div id="counselor-tickets-list" class="stack-md"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 4. MODUL 3: SELF-SCREENING ==================== -->
+    <!-- ==================== 4. SELF-SCREENING ==================== -->
     <section id="page-screening" class="page">
       <div class="page-header">
         <div>
-          <span class="badge sky">Modul 3 · Self-Screening Mandiri</span>
-          <h1 class="page-title">Refleksi Kondisi Stres Ringan</h1>
-          <p class="page-subtitle">Jawab 8 pertanyaan refleksi berdasarkan dua minggu terakhir. Ini bukan diagnosis medis dan hasilnya dihitung lokal tanpa disimpan.</p>
+          <span class="badge sky">Modul 3 · Self-Screening Stres</span>
+          <h1 class="page-title">Refleksi Kondisi Stres Mandiri</h1>
+          <p class="page-sub">Jawab 8 pertanyaan singkat berdasarkan dua minggu terakhir. Alat ini bersifat refleksi diri edukatif, bukan diagnosis medis.</p>
         </div>
-        <button type="button" class="btn btn-ghost btn-sm" data-nav="beranda">← Kembali ke Beranda</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-nav="beranda">← Kembali</button>
       </div>
 
-      <div class="screening-bar">
-        <div class="progress-meta" style="margin-bottom: 0.4rem;">
+      <div class="screening-sticky">
+        <div class="row-between text-sm" style="font-weight: 700;">
           <span>Progres Pengisian</span>
-          <span id="screening-progress-text" style="color: var(--sky);">0 dari 8 terjawab</span>
+          <span id="screening-progress-label" style="color: var(--sky);">0 / 8</span>
         </div>
-        <div class="progress-track">
-          <div id="screening-progress-fill" class="progress-fill"></div>
-        </div>
+        <div class="progress-track"><div id="screening-progress-fill" class="progress-fill"></div></div>
       </div>
 
       <form id="screening-form">
-        <div id="screening-list"></div>
+        <div id="screening-questions"></div>
         <div class="row-between" style="margin-top: 1.25rem;">
-          <button type="button" id="screening-reset-btn" class="btn btn-ghost">Ulangi Refleksi</button>
+          <button type="button" id="screening-reset-btn" class="btn btn-ghost">Ulangi Screening</button>
           <button type="submit" class="btn btn-sky">Lihat Hasil Refleksi</button>
         </div>
       </form>
@@ -1671,807 +1465,1103 @@
   <footer>
     <div class="container">
       <div class="footer-grid">
-        <div class="stack-sm">
-          <strong class="font-serif" style="font-size: 1.15rem;" data-bind="orgName">PIK-R Adhipraba Garlic</strong>
-          <p class="text-sm text-secondary" data-bind="tagline">Ruang Aman, Tenang &amp; Terjaga untuk Remaja</p>
+        <div class="stack-xs">
+          <strong class="font-serif" style="font-size: 1.15rem;">PIK-R Adhipraba Garlic</strong>
+          <p class="text-sm text-sec">Pusat Informasi dan Konseling Remaja — Ruang aman untuk bernapas, bercerita, dan bertumbuh.</p>
         </div>
-        <div class="stack-sm">
-          <strong class="text-sm">Navigasi Modul</strong>
-          <div class="footer-links">
-            <button type="button" class="footer-link-btn" data-nav="beranda">Beranda</button>
-            <button type="button" class="footer-link-btn" data-nav="toolkit">Emotion Toolkit</button>
-            <button type="button" class="footer-link-btn" data-nav="konseling">Konseling Anonim</button>
-            <button type="button" class="footer-link-btn" data-nav="screening">Self-Screening Mandiri</button>
-          </div>
+        <div class="stack-xs">
+          <strong class="text-sm">Tautan Cepat</strong>
+          <button type="button" class="footer-link" data-nav="beranda">Beranda</button>
+          <button type="button" class="footer-link" data-nav="toolkit">Emotion Toolkit</button>
+          <button type="button" class="footer-link" data-nav="konseling">Konseling Anonim</button>
+          <button type="button" class="footer-link" data-nav="screening">Self-Screening Stres</button>
         </div>
-        <div class="stack-sm">
-          <strong class="text-sm">Catatan Privasi &amp; Dukungan</strong>
-          <p class="text-xs text-secondary">
-            Data curhat disimpan secara lokal di perangkat dan tidak dikirim ke server sebelum integrasi Firebase diaktifkan. Layanan ini adalah dukungan sebaya ringan, bukan layanan darurat seketika. Untuk situasi mendesak hubungi Pembina PIK-R, Guru BK, orang tua/wali, atau orang dewasa tepercaya.
+        <div class="stack-xs">
+          <strong class="text-sm">Privasi &amp; Dukungan Darurat</strong>
+          <p class="text-xs text-sec">
+            Komunikasi dilindungi HTTPS/TLS dan database terkunci melalui Firebase Authentication serta Firestore Security Rules. Layanan ini bukan layanan darurat seketika; untuk situasi mendesak hubungi Pembina PIK-R, Guru BK, orang tua/wali, atau orang dewasa tepercaya.
           </p>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 <span data-bind="orgName">PIK-R Adhipraba Garlic</span>. Hak cipta dilindungi.</span>
+        &copy; 2026 PIK-R Adhipraba Garlic.
       </div>
     </div>
   </footer>
 
-  <!-- ==================== JAVASCRIPT MANDIRI ==================== -->
-  <script>
-    /* =========================================================================
-       KONFIGURASI UTAMA (SIAP DIINTEGRASIKAN KE FIREBASE CLOUD NANTI)
-       ========================================================================= */
-    const SITE_CONFIG = {
-      orgName: "PIK-R Adhipraba Garlic",
-      tagline: "Ruang Aman, Tenang & Terjaga untuk Remaja"
+  <!-- ==================== MODUL FIREBASE (TERPISAH) ==================== -->
+  <script type="module">
+    // Ganti angka versi ini bila Firebase Console menampilkan versi SDK berbeda
+    const FIREBASE_SDK_VERSION = "10.14.1";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCT89WBVYNdDvSMy_KpB2JI6oePcwuAqvU",
+      authDomain: "pikr-adhipraba-garlic.firebaseapp.com",
+      projectId: "pikr-adhipraba-garlic",
+      storageBucket: "pikr-adhipraba-garlic.firebasestorage.app",
+      messagingSenderId: "897398577100",
+      appId: "1:897398577100:web:b7e777025cc9d8da4e6f69",
+      measurementId: "G-8J2F2XCBSW"
     };
 
-    const FIREBASE_CONFIG = {
-      apiKey: "",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
-    };
+    let app = null;
+    let auth = null;
+    let db = null;
+    let sdk = {};
+    let state = "connecting";
+    let initPromise = null;
 
-    const STORAGE_KEY = "pikr_adhipraba_garlic_tickets_v1";
-    const PBKDF2_ITERATIONS = 210000;
-    const HAS_WEB_CRYPTO = Boolean(window.isSecureContext && window.crypto && window.crypto.subtle);
+    function emitStatus(nextState, message) {
+      state = nextState;
+      window.dispatchEvent(new CustomEvent("pikr:cloud-status", { detail: { state: nextState, message } }));
+    }
 
-    /* Fallback memori bila localStorage tidak diizinkan (mode privat / iframe sandbox) */
-    let memoryTickets = [];
-
-    function readTickets() {
-      try {
-        const raw = window.localStorage.getItem(STORAGE_KEY);
-        if (!raw) return memoryTickets.slice();
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          memoryTickets = parsed;
-          return parsed;
-        }
-        return memoryTickets.slice();
-      } catch (e) {
-        return memoryTickets.slice();
+    function mapFirebaseError(err) {
+      const code = (err && err.code) ? String(err.code) : "";
+      switch (code) {
+        case "auth/operation-not-allowed":
+          return "Metode login belum diaktifkan di Firebase Console. Buka Authentication → Sign-in method lalu aktifkan Anonymous dan Email/Password.";
+        case "auth/unauthorized-domain":
+          return "Domain website ini belum diizinkan. Buka Authentication → Settings → Authorized domains lalu tambahkan domain GitHub Pages Anda.";
+        case "auth/invalid-credential":
+        case "auth/wrong-password":
+        case "auth/user-not-found":
+          return "Email atau password konselor tidak cocok.";
+        case "auth/too-many-requests":
+          return "Terlalu banyak percobaan login. Silakan tunggu beberapa menit sebelum mencoba kembali.";
+        case "auth/network-request-failed":
+          return "Gagal terhubung ke jaringan. Periksa koneksi internet perangkat Anda.";
+        case "permission-denied":
+          return "Akses ditolak oleh Firestore Security Rules. Pastikan koleksi counselors, aturan Rules, dan login sudah sesuai.";
+        case "unavailable":
+          return "Layanan Cloud Firestore sementara tidak tersedia. Coba beberapa saat lagi.";
+        case "failed-precondition":
+          return "Prasyarat database belum terpenuhi. Periksa konfigurasi Cloud Firestore di Firebase Console.";
+        default:
+          return (err && err.message) ? err.message : "Gagal terhubung ke layanan Firebase Cloud. Periksa koneksi internet.";
       }
     }
 
-    function writeTickets(list) {
-      memoryTickets = list.slice();
-      try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      } catch (e) {
-        /* Tetap aman menggunakan memoryTickets */
-      }
-    }
-
-    function escapeHTML(str) {
-      const div = document.createElement("div");
-      div.textContent = str == null ? "" : String(str);
-      return div.innerHTML;
-    }
-
-    function formatDate(iso) {
-      try {
-        return new Date(iso).toLocaleString("id-ID", {
-          day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
-        });
-      } catch (e) {
-        return iso;
-      }
-    }
-
-    function bytesToBase64(bytes) {
-      let bin = "";
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-      return btoa(bin);
-    }
-
-    function base64ToBytes(b64) {
-      const bin = atob(b64);
-      const out = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-      return out;
-    }
-
-    function generateTicketId(existing) {
+    function generateTicketCode() {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let id = "";
-      do {
-        let suffix = "";
-        if (window.crypto && window.crypto.getRandomValues) {
-          const arr = new Uint8Array(6);
-          window.crypto.getRandomValues(arr);
-          for (let i = 0; i < arr.length; i++) suffix += chars[arr[i] % chars.length];
-        } else {
-          for (let i = 0; i < 6; i++) suffix += chars[Math.floor(Math.random() * chars.length)];
+      let suffix = "";
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint8Array(8);
+        window.crypto.getRandomValues(arr);
+        for (let i = 0; i < 8; i++) suffix += chars[arr[i] % chars.length];
+      } else {
+        for (let i = 0; i < 8; i++) suffix += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return "PIKR-AG-" + suffix;
+    }
+
+    async function init() {
+      if (initPromise) return initPromise;
+      emitStatus("connecting", "Menghubungkan ke layanan Firebase Cloud...");
+      initPromise = (async () => {
+        try {
+          const base = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
+          const [appMod, authMod, fsMod] = await Promise.all([
+            import(`${base}/firebase-app.js`),
+            import(`${base}/firebase-auth.js`),
+            import(`${base}/firebase-firestore.js`)
+          ]);
+
+          sdk = { ...appMod, ...authMod, ...fsMod };
+          app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(firebaseConfig);
+          auth = authMod.getAuth(app);
+          db = fsMod.getFirestore(app);
+
+          authMod.onAuthStateChanged(auth, async (user) => {
+            let isCounselor = false;
+            if (user && !user.isAnonymous) {
+              try {
+                const snap = await fsMod.getDoc(fsMod.doc(db, "counselors", user.uid));
+                isCounselor = snap.exists();
+              } catch {
+                isCounselor = false;
+              }
+            }
+            window.dispatchEvent(new CustomEvent("pikr:auth-change", {
+              detail: { user: user ? { uid: user.uid, email: user.email || "", isAnonymous: user.isAnonymous } : null, isCounselor }
+            }));
+          });
+
+          emitStatus("ready", "Terhubung ke Cloud Firestore");
+          return true;
+        } catch (err) {
+          initPromise = null;
+          emitStatus("error", mapFirebaseError(err));
+          return false;
         }
-        id = "PIKR-AG-" + suffix;
-      } while (existing.some(function (t) { return t.id === id; }));
-      return id;
+      })();
+      return initPromise;
     }
 
-    async function deriveKey(pin, saltBytes, iterations) {
-      const enc = new TextEncoder();
-      const base = await window.crypto.subtle.importKey("raw", enc.encode(pin), "PBKDF2", false, ["deriveKey"]);
-      return window.crypto.subtle.deriveKey(
-        { name: "PBKDF2", salt: saltBytes, iterations: iterations, hash: "SHA-256" },
-        base,
-        { name: "AES-GCM", length: 256 },
-        false,
-        ["encrypt", "decrypt"]
-      );
+    async function ensureReady() {
+      if (state === "ready" && auth && db) return true;
+      const ok = await init();
+      if (!ok) throw new Error("Layanan Firebase Cloud belum dapat terhubung.");
+      return true;
     }
 
-    async function encryptAESGCM(plaintext, pin) {
-      const enc = new TextEncoder();
-      const salt = window.crypto.getRandomValues(new Uint8Array(16));
-      const iv = window.crypto.getRandomValues(new Uint8Array(12));
-      const key = await deriveKey(pin, salt, PBKDF2_ITERATIONS);
-      const cipher = await window.crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, enc.encode(plaintext));
-      return {
-        alg: "PBKDF2-SHA256+AES-256-GCM",
-        iterations: PBKDF2_ITERATIONS,
-        salt: bytesToBase64(salt),
-        iv: bytesToBase64(iv),
-        data: bytesToBase64(new Uint8Array(cipher))
-      };
+    async function ensureStudentSession() {
+      await ensureReady();
+      if (auth.currentUser && auth.currentUser.isAnonymous) return auth.currentUser;
+      if (auth.currentUser && !auth.currentUser.isAnonymous) {
+        throw new Error("Anda sedang masuk sebagai konselor. Silakan keluar dari Panel Konselor terlebih dahulu untuk mengirim curhat sebagai siswa.");
+      }
+      const cred = await sdk.signInAnonymously(auth);
+      return cred.user;
     }
 
-    async function decryptAESGCM(packet, pin) {
-      const dec = new TextDecoder();
-      const salt = base64ToBytes(packet.salt);
-      const iv = base64ToBytes(packet.iv);
-      const data = base64ToBytes(packet.data);
-      const key = await deriveKey(pin, salt, packet.iterations || PBKDF2_ITERATIONS);
-      const plain = await window.crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, data);
-      return dec.decode(plain);
-    }
-
-    /* =========================================================================
-       INISIALISASI SELURUH INTERAKSI DI DALAM DOMContentLoaded
-       ========================================================================= */
-    document.addEventListener("DOMContentLoaded", function () {
-      // 1. Terapkan Identitas SITE_CONFIG
-      document.querySelectorAll("[data-bind]").forEach(function (el) {
-        const key = el.getAttribute("data-bind");
-        if (SITE_CONFIG[key]) el.textContent = SITE_CONFIG[key];
+    async function submitTicket(category, message) {
+      const user = await ensureStudentSession();
+      const ticketCode = generateTicketCode();
+      const safeCategory = String(category).trim().slice(0, 80);
+      const safeMessage = String(message).trim().slice(0, 5000);
+      const ref = await sdk.addDoc(sdk.collection(db, "tickets"), {
+        ownerUid: user.uid,
+        ticketCode,
+        category: safeCategory,
+        message: safeMessage,
+        status: "menunggu",
+        reply: "",
+        createdAt: sdk.serverTimestamp(),
+        repliedAt: null
       });
+      return { id: ref.id, ticketCode };
+    }
 
-      // 2. Toast Notifikasi
+    async function fetchMyTickets() {
+      const user = await ensureStudentSession();
+      const q = sdk.query(sdk.collection(db, "tickets"), sdk.where("ownerUid", "==", user.uid));
+      const snap = await sdk.getDocs(q);
+      return snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    }
+
+    async function loginCounselor(email, password) {
+      await ensureReady();
+      const cred = await sdk.signInWithEmailAndPassword(auth, email, password);
+      const uid = cred.user.uid;
+      try {
+        const snap = await sdk.getDoc(sdk.doc(db, "counselors", uid));
+        if (!snap.exists()) {
+          await sdk.signOut(auth);
+          return { ok: false, notRegistered: true, uid };
+        }
+        return { ok: true, user: { uid, email: cred.user.email || "" } };
+      } catch (err) {
+        await sdk.signOut(auth);
+        throw err;
+      }
+    }
+
+    async function getCurrentCounselor() {
+      await ensureReady();
+      const user = auth.currentUser;
+      if (!user || user.isAnonymous) return null;
+      const snap = await sdk.getDoc(sdk.doc(db, "counselors", user.uid));
+      if (!snap.exists()) return null;
+      return { uid: user.uid, email: user.email || "" };
+    }
+
+    async function fetchAllTickets() {
+      await ensureReady();
+      const snap = await sdk.getDocs(sdk.collection(db, "tickets"));
+      return snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    }
+
+    async function replyTicket(docId, replyText) {
+      await ensureReady();
+      await sdk.updateDoc(sdk.doc(db, "tickets", docId), {
+        reply: String(replyText).trim().slice(0, 5000),
+        status: "dibalas",
+        repliedAt: sdk.serverTimestamp()
+      });
+    }
+
+    async function deleteTicket(docId) {
+      await ensureReady();
+      await sdk.deleteDoc(sdk.doc(db, "tickets", docId));
+    }
+
+    async function logout() {
+      if (auth) await sdk.signOut(auth);
+    }
+
+    window.PikrCloud = {
+      init,
+      getState: () => state,
+      mapError: mapFirebaseError,
+      ensureStudentSession,
+      submitTicket,
+      fetchMyTickets,
+      loginCounselor,
+      getCurrentCounselor,
+      fetchAllTickets,
+      replyTicket,
+      deleteTicket,
+      logout
+    };
+
+    init();
+  </script>
+
+  <!-- ==================== SCRIPT UI KLASIK (100% AMAN OFFLINE) ==================== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      /* ---------- UTILITAS AMAN ---------- */
       function showToast(msg, type) {
-        const wrap = document.getElementById("toast-container");
-        if (!wrap) return;
-        const t = document.createElement("div");
-        t.className = "toast " + (type || "");
-        t.textContent = msg;
-        wrap.appendChild(t);
-        requestAnimationFrame(function () { t.classList.add("show"); });
+        const stack = document.getElementById("toast-stack");
+        if (!stack) return;
+        const el = document.createElement("div");
+        el.className = "toast " + (type || "");
+        el.textContent = msg;
+        stack.appendChild(el);
+        requestAnimationFrame(function () { el.classList.add("show"); });
         setTimeout(function () {
-          t.classList.remove("show");
-          setTimeout(function () { t.remove(); }, 260);
-        }, 3000);
+          el.classList.remove("show");
+          setTimeout(function () { el.remove(); }, 260);
+        }, 3200);
       }
 
-      // 3. Modal Konfirmasi Kustom
-      const confirmModal = document.getElementById("confirm-modal");
-      const confirmTitle = document.getElementById("confirm-title");
-      const confirmMsg = document.getElementById("confirm-message");
-      const confirmCancel = document.getElementById("confirm-cancel-btn");
-      const confirmOk = document.getElementById("confirm-ok-btn");
-      let onConfirmAction = null;
-
-      function openConfirm(title, message, callback) {
-        if (!confirmModal) return;
-        confirmTitle.textContent = title;
-        confirmMsg.textContent = message;
-        onConfirmAction = callback;
-        confirmModal.classList.add("open");
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg || "Disalin.", "info");
+          }).catch(function () {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
       }
 
-      function closeConfirm() {
-        if (!confirmModal) return;
-        confirmModal.classList.remove("open");
-        onConfirmAction = null;
+      function fallbackCopy(text, successMsg) {
+        const tmp = document.createElement("input");
+        tmp.value = text;
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { document.execCommand("copy"); showToast(successMsg || "Disalin.", "info"); }
+        catch (e) { showToast("Gagal menyalin teks.", "error"); }
+        document.body.removeChild(tmp);
       }
 
-      if (confirmCancel) confirmCancel.addEventListener("click", closeConfirm);
-      if (confirmOk) {
-        confirmOk.addEventListener("click", function () {
-          if (typeof onConfirmAction === "function") onConfirmAction();
-          closeConfirm();
-        });
-      }
-      if (confirmModal) {
-        confirmModal.addEventListener("click", function (e) {
-          if (e.target === confirmModal) closeConfirm();
-        });
+      function formatTimestamp(ts) {
+        try {
+          let d = null;
+          if (!ts) return "Baru saja";
+          if (typeof ts.toDate === "function") d = ts.toDate();
+          else if (typeof ts.seconds === "number") d = new Date(ts.seconds * 1000);
+          else d = new Date(ts);
+          return d.toLocaleString("id-ID", {
+            day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+          });
+        } catch (e) {
+          return "—";
+        }
       }
 
-      // 4. Navigasi Mobile Hamburger
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      /* ---------- NAVIGASI SPA & HAMBURGER ---------- */
+      const VALID_PAGES = ["beranda", "toolkit", "konseling", "screening"];
       const navToggleBtn = document.getElementById("nav-toggle-btn");
       const mobileMenu = document.getElementById("mobile-menu");
-      const iconHamburger = document.getElementById("icon-hamburger");
-      const iconClose = document.getElementById("icon-close");
+      const iconMenu = document.getElementById("icon-menu");
+      const iconX = document.getElementById("icon-x");
+      let breathInterval = null;
 
-      function setMobileMenu(open) {
+      function setMenuOpen(open) {
         if (!mobileMenu || !navToggleBtn) return;
         mobileMenu.classList.toggle("open", open);
         navToggleBtn.setAttribute("aria-expanded", String(open));
-        if (iconHamburger) iconHamburger.classList.toggle("hidden", open);
-        if (iconClose) iconClose.classList.toggle("hidden", !open);
+        if (iconMenu) iconMenu.classList.toggle("hidden", open);
+        if (iconX) iconX.classList.toggle("hidden", !open);
       }
 
       if (navToggleBtn) {
         navToggleBtn.addEventListener("click", function () {
-          const isOpen = mobileMenu && mobileMenu.classList.contains("open");
-          setMobileMenu(!isOpen);
+          setMenuOpen(!(mobileMenu && mobileMenu.classList.contains("open")));
         });
       }
-
-      // 5. Navigasi SPA Berbasis class .active (aman di iframe / sandbox / file://)
-      const VALID_PAGES = ["beranda", "toolkit", "konseling", "screening"];
-      let breathInterval = null;
 
       function pauseBreathing() {
         if (breathInterval !== null) {
           clearInterval(breathInterval);
           breathInterval = null;
         }
-        const startBtn = document.getElementById("breath-start-btn");
-        const pauseBtn = document.getElementById("breath-pause-btn");
-        if (startBtn) startBtn.disabled = false;
-        if (pauseBtn) pauseBtn.disabled = true;
+        const s = document.getElementById("breath-start");
+        const p = document.getElementById("breath-pause");
+        if (s) s.disabled = false;
+        if (p) p.disabled = true;
       }
 
-      function navigateTo(pageName) {
-        const target = VALID_PAGES.indexOf(pageName) !== -1 ? pageName : "beranda";
-
+      function navigateTo(page) {
+        const target = VALID_PAGES.indexOf(page) !== -1 ? page : "beranda";
         document.querySelectorAll(".page").forEach(function (sec) {
           sec.classList.toggle("active", sec.id === "page-" + target);
         });
-
-        document.querySelectorAll(".nav-item, .mobile-nav-item").forEach(function (btn) {
+        document.querySelectorAll(".nav-link, .mobile-link").forEach(function (btn) {
           btn.classList.toggle("active", btn.getAttribute("data-nav") === target);
         });
-
         if (target !== "toolkit") pauseBreathing();
-        if (target === "konseling") {
-          const notice = document.getElementById("crypto-notice");
-          if (notice) notice.classList.toggle("hidden", HAS_WEB_CRYPTO);
-        }
-
-        setMobileMenu(false);
-
-        try {
-          window.history.replaceState(null, "", "#" + target);
-        } catch (e) {
-          /* Abaikan jika iframe sandbox membatasi history API */
-        }
-
+        setMenuOpen(false);
+        try { window.history.replaceState(null, "", "#" + target); } catch (e) {}
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      document.querySelectorAll("[data-nav]").forEach(function (el) {
-        el.addEventListener("click", function (e) {
+      document.querySelectorAll("[data-nav]").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
           e.preventDefault();
-          navigateTo(el.getAttribute("data-nav"));
+          navigateTo(btn.getAttribute("data-nav"));
         });
       });
 
-      // Pembacaan hash awal yang aman
       try {
-        const initial = (window.location.hash || "").replace("#", "").toLowerCase();
-        if (VALID_PAGES.indexOf(initial) !== -1) navigateTo(initial);
-      } catch (e) {
-        /* Gunakan halaman beranda default */
+        const initHash = (window.location.hash || "").replace("#", "").toLowerCase();
+        if (VALID_PAGES.indexOf(initHash) !== -1) navigateTo(initHash);
+      } catch (e) {}
+
+      /* ---------- STATUS CLOUD FIREBASE ---------- */
+      function applyCloudStatus(detail) {
+        const state = detail ? detail.state : "connecting";
+        const msg = detail ? detail.message : "";
+
+        const hBadge = document.getElementById("home-cloud-badge");
+        const hLabel = document.getElementById("home-cloud-label");
+        const hDesc = document.getElementById("home-cloud-desc");
+        const hRetry = document.getElementById("home-cloud-retry");
+
+        const banner = document.getElementById("cloud-banner");
+        const bDot = document.getElementById("cloud-banner-dot");
+        const bText = document.getElementById("cloud-banner-text");
+        const bRetry = document.getElementById("cloud-retry-btn");
+
+        if (hBadge && hLabel && hDesc && hRetry) {
+          hBadge.className = "badge " + (state === "ready" ? "" : state === "error" ? "terra" : "sky");
+          const dot = hBadge.querySelector(".status-dot");
+          if (dot) dot.classList.toggle("pulse", state === "connecting");
+          hLabel.textContent = state === "ready" ? "Terhubung ke Cloud" : state === "error" ? "Offline / Perlu Pengaturan" : "Menghubungkan...";
+          hDesc.textContent = state === "ready"
+            ? "Firebase Authentication dan Cloud Firestore siap menerima serta menyinkronkan tiket konseling."
+            : (msg || "Memeriksa koneksi ke layanan Firebase Cloud.");
+          hRetry.classList.toggle("hidden", state !== "error");
+        }
+
+        if (banner && bDot && bText && bRetry) {
+          banner.className = "cloud-banner " + state;
+          bDot.classList.toggle("pulse", state === "connecting");
+          bText.textContent = msg || (state === "ready" ? "Terhubung ke Cloud Firestore" : "Menghubungkan...");
+          bRetry.classList.toggle("hidden", state !== "error");
+        }
       }
 
-      // 6. Toggle Lihat / Sembunyi PIN
-      document.querySelectorAll("[data-toggle-pass]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const id = btn.getAttribute("data-toggle-pass");
-          const input = document.getElementById(id);
-          if (!input) return;
-          const isPwd = input.type === "password";
-          input.type = isPwd ? "text" : "password";
-          btn.innerHTML = isPwd
-            ? '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.2 3.2M1 1l22 22"/></svg>'
-            : '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
-        });
-      });
+      window.addEventListener("pikr:cloud-status", function (e) { applyCloudStatus(e.detail); });
 
-      // =======================================================================
-      // MODUL 1: EMOTION TOOLKIT
-      // =======================================================================
+      function retryCloud() {
+        if (window.PikrCloud && window.PikrCloud.init) window.PikrCloud.init();
+      }
+      const hRetryBtn = document.getElementById("home-cloud-retry");
+      const bRetryBtn = document.getElementById("cloud-retry-btn");
+      if (hRetryBtn) hRetryBtn.addEventListener("click", retryCloud);
+      if (bRetryBtn) bRetryBtn.addEventListener("click", retryCloud);
+
+      /* ---------- MODUL 1: EMOTION TOOLKIT ---------- */
       document.querySelectorAll("[data-toolkit-tab]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           const tab = btn.getAttribute("data-toolkit-tab");
           if (tab !== "breathing") pauseBreathing();
-          document.querySelectorAll("[data-toolkit-tab]").forEach(function (b) {
-            b.classList.toggle("active", b === btn);
-          });
-          document.querySelectorAll("#page-toolkit .tab-panel").forEach(function (p) {
-            p.classList.toggle("active", p.id === "toolkit-panel-" + tab);
-          });
+          document.querySelectorAll("[data-toolkit-tab]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          document.querySelectorAll("#page-toolkit .tab-panel").forEach(function (p) { p.classList.toggle("active", p.id === "toolkit-panel-" + tab); });
         });
       });
 
-      // Box Breathing (4-4-4-4)
       const PHASES = [
         { label: "Tarik Napas", scale: "scale(1.24)" },
         { label: "Tahan", scale: "scale(1.24)" },
         { label: "Hembuskan", scale: "scale(0.76)" },
         { label: "Tahan", scale: "scale(0.76)" }
       ];
-      let phaseIdx = 0;
-      let secLeft = 4;
-      let cycles = 0;
+      let pIdx = 0, secLeft = 4, cycles = 0;
+      const bCircle = document.getElementById("breath-circle");
+      const bLabel = document.getElementById("breath-label");
+      const bSec = document.getElementById("breath-sec");
+      const bCycles = document.getElementById("breath-cycles");
+      const bStart = document.getElementById("breath-start");
+      const bPause = document.getElementById("breath-pause");
+      const bReset = document.getElementById("breath-reset");
 
-      const breathCircle = document.getElementById("breath-circle");
-      const breathLabel = document.getElementById("breath-label");
-      const breathSec = document.getElementById("breath-sec");
-      const breathCyclesEl = document.getElementById("breath-cycles");
-      const breathStartBtn = document.getElementById("breath-start-btn");
-      const breathPauseBtn = document.getElementById("breath-pause-btn");
-      const breathResetBtn = document.getElementById("breath-reset-btn");
-
-      function updateBreathUI() {
-        const p = PHASES[phaseIdx];
-        if (breathLabel) breathLabel.textContent = p.label;
-        if (breathSec) breathSec.textContent = secLeft;
-        if (breathCircle) breathCircle.style.transform = p.scale;
-        document.querySelectorAll(".phase-step").forEach(function (el, idx) {
-          el.classList.toggle("active", idx === phaseIdx);
+      function updateBreath() {
+        const p = PHASES[pIdx];
+        if (bLabel) bLabel.textContent = p.label;
+        if (bSec) bSec.textContent = String(secLeft);
+        if (bCircle) bCircle.style.transform = p.scale;
+        document.querySelectorAll(".phase-pill").forEach(function (pill, idx) {
+          pill.classList.toggle("active", idx === pIdx);
         });
       }
 
-      if (breathStartBtn) {
-        breathStartBtn.addEventListener("click", function () {
+      if (bStart) {
+        bStart.addEventListener("click", function () {
           if (breathInterval !== null) clearInterval(breathInterval);
-          breathStartBtn.disabled = true;
-          if (breathPauseBtn) breathPauseBtn.disabled = false;
-          updateBreathUI();
+          bStart.disabled = true;
+          if (bPause) bPause.disabled = false;
+          updateBreath();
           breathInterval = setInterval(function () {
             secLeft -= 1;
             if (secLeft <= 0) {
-              phaseIdx += 1;
-              if (phaseIdx >= PHASES.length) {
-                phaseIdx = 0;
+              pIdx += 1;
+              if (pIdx >= PHASES.length) {
+                pIdx = 0;
                 cycles += 1;
-                if (breathCyclesEl) breathCyclesEl.textContent = cycles;
+                if (bCycles) bCycles.textContent = String(cycles);
               }
               secLeft = 4;
-              updateBreathUI();
-            } else if (breathSec) {
-              breathSec.textContent = secLeft;
+              updateBreath();
+            } else if (bSec) {
+              bSec.textContent = String(secLeft);
             }
           }, 1000);
         });
       }
-
-      if (breathPauseBtn) breathPauseBtn.addEventListener("click", pauseBreathing);
-
-      if (breathResetBtn) {
-        breathResetBtn.addEventListener("click", function () {
+      if (bPause) bPause.addEventListener("click", pauseBreathing);
+      if (bReset) {
+        bReset.addEventListener("click", function () {
           pauseBreathing();
-          phaseIdx = 0;
-          secLeft = 4;
-          cycles = 0;
-          if (breathCyclesEl) breathCyclesEl.textContent = "0";
-          if (breathLabel) breathLabel.textContent = "Siap Mulai";
-          if (breathSec) breathSec.textContent = "4";
-          if (breathCircle) breathCircle.style.transform = "scale(0.76)";
-          document.querySelectorAll(".phase-step").forEach(function (el) { el.classList.remove("active"); });
+          pIdx = 0; secLeft = 4; cycles = 0;
+          if (bCycles) bCycles.textContent = "0";
+          if (bLabel) bLabel.textContent = "Siap Mulai";
+          if (bSec) bSec.textContent = "4";
+          if (bCircle) bCircle.style.transform = "scale(0.76)";
+          document.querySelectorAll(".phase-pill").forEach(function (pill) { pill.classList.remove("active"); });
         });
       }
 
       // Grounding 5-4-3-2-1
-      const GROUNDING_STEPS = [
-        { title: "5 Hal yang Dilihat", desc: "Amati lima benda atau warna di sekitarmu." },
-        { title: "4 Hal yang Disentuh", desc: "Rasakan tekstur pakaian, meja, atau lantai." },
-        { title: "3 Hal yang Didengar", desc: "Dengarkan tiga suara pelan di sekitar." },
-        { title: "2 Hal yang Dicium", desc: "Tarik napas dan sadari dua aroma di sekitarmu." },
-        { title: "1 Hal yang Dirasakan / Disyukuri", desc: "Sadari satu rasa atau satu hal kecil yang disyukuri." }
+      const GROUNDING = [
+        { t: "5 Hal yang Dilihat", d: "Amati lima benda atau warna di sekitarmu." },
+        { t: "4 Hal yang Disentuh", d: "Rasakan tekstur pakaian, meja, atau lantai." },
+        { t: "3 Hal yang Didengar", d: "Dengarkan tiga suara pelan di sekitar." },
+        { t: "2 Hal yang Dicium", d: "Sadari dua aroma yang tercium saat ini." },
+        { t: "1 Hal yang Disyukuri / Dirasakan", d: "Sadari satu rasa atau satu hal baik hari ini." }
       ];
-      const groundingList = document.getElementById("grounding-list");
-      const groundingPct = document.getElementById("grounding-pct");
-      const groundingFill = document.getElementById("grounding-fill");
-      const groundingComplete = document.getElementById("grounding-complete");
-      const groundingResetBtn = document.getElementById("grounding-reset-btn");
+      const gList = document.getElementById("grounding-list");
+      const gPct = document.getElementById("grounding-pct");
+      const gFill = document.getElementById("grounding-fill");
+      const gDone = document.getElementById("grounding-done");
+      const gReset = document.getElementById("grounding-reset");
 
-      function updateGroundingProgress() {
-        const checked = document.querySelectorAll(".grounding-cb:checked").length;
-        const pct = Math.round((checked / GROUNDING_STEPS.length) * 100);
-        if (groundingPct) groundingPct.textContent = pct + "% (" + checked + " / " + GROUNDING_STEPS.length + ")";
-        if (groundingFill) groundingFill.style.width = pct + "%";
-        if (groundingComplete) groundingComplete.classList.toggle("hidden", checked < GROUNDING_STEPS.length);
+      function updateGrounding() {
+        const count = document.querySelectorAll(".g-cb:checked").length;
+        const pct = Math.round((count / GROUNDING.length) * 100);
+        if (gPct) gPct.textContent = count + " / 5 (" + pct + "%)";
+        if (gFill) gFill.style.width = pct + "%";
+        if (gDone) gDone.classList.toggle("hidden", count < GROUNDING.length);
       }
 
-      if (groundingList) {
-        groundingList.innerHTML = GROUNDING_STEPS.map(function (s, i) {
-          return (
-            '<div class="grounding-item">' +
-              '<label class="grounding-check-row">' +
-                '<input type="checkbox" class="grounding-cb" id="g-cb-' + i + '" />' +
-                '<div>' +
-                  '<strong style="display:block;font-size:0.98rem;">' + s.title + '</strong>' +
-                  '<span class="text-xs text-secondary">' + s.desc + '</span>' +
-                '</div>' +
-              '</label>' +
-              '<input type="text" class="grounding-note" placeholder="Catatan opsional (tidak disimpan)..." />' +
-            '</div>'
-          );
-        }).join("");
-
-        groundingList.querySelectorAll(".grounding-cb").forEach(function (cb) {
-          cb.addEventListener("change", updateGroundingProgress);
+      if (gList) {
+        GROUNDING.forEach(function (item, idx) {
+          const wrap = el("div", "grounding-item");
+          const row = el("label", "grounding-row");
+          const cb = el("input", "g-cb");
+          cb.type = "checkbox";
+          cb.id = "g-cb-" + idx;
+          cb.addEventListener("change", updateGrounding);
+          const info = el("div");
+          info.appendChild(el("strong", "text-sm", item.t));
+          info.appendChild(el("p", "text-xs text-sec", item.d));
+          row.appendChild(cb);
+          row.appendChild(info);
+          const note = el("input", "form-input");
+          note.type = "text";
+          note.placeholder = "Catatan refleksi opsional (tidak disimpan)...";
+          note.style.minHeight = "40px";
+          wrap.appendChild(row);
+          wrap.appendChild(note);
+          gList.appendChild(wrap);
         });
       }
-
-      if (groundingResetBtn) {
-        groundingResetBtn.addEventListener("click", function () {
-          document.querySelectorAll(".grounding-cb").forEach(function (cb) { cb.checked = false; });
-          document.querySelectorAll(".grounding-note").forEach(function (n) { n.value = ""; });
-          updateGroundingProgress();
-          showToast("Checklist Grounding direset.", "info");
+      if (gReset) {
+        gReset.addEventListener("click", function () {
+          document.querySelectorAll(".g-cb").forEach(function (c) { c.checked = false; });
+          if (gList) gList.querySelectorAll("input[type='text']").forEach(function (i) { i.value = ""; });
+          updateGrounding();
+          showToast("Checklist grounding direset.", "info");
         });
       }
 
       // Venting Box
-      const ventingInput = document.getElementById("venting-input");
-      const ventingReleaseBtn = document.getElementById("venting-release-btn");
-      const ventingMsg = document.getElementById("venting-message");
-
-      if (ventingReleaseBtn && ventingInput) {
-        ventingReleaseBtn.addEventListener("click", function () {
-          if (!ventingInput.value.trim()) {
-            showToast("Tuliskan dulu hal yang ingin dilepaskan.", "info");
-            ventingInput.focus();
+      const vInput = document.getElementById("venting-input");
+      const vRelease = document.getElementById("venting-release");
+      const vAffirmed = document.getElementById("venting-affirmed");
+      if (vRelease && vInput) {
+        vRelease.addEventListener("click", function () {
+          if (!vInput.value.trim()) {
+            showToast("Tuliskan dulu perasaan yang ingin dilepaskan.", "info");
+            vInput.focus();
             return;
           }
-          ventingInput.classList.add("venting-dissolve");
+          vInput.classList.add("venting-dissolve");
           setTimeout(function () {
-            ventingInput.value = "";
-            ventingInput.classList.remove("venting-dissolve");
-            if (ventingMsg) ventingMsg.classList.remove("hidden");
+            vInput.value = "";
+            vInput.classList.remove("venting-dissolve");
+            if (vAffirmed) vAffirmed.classList.remove("hidden");
             showToast("Emosimu telah dilepaskan.", "success");
           }, 1150);
         });
       }
 
-      // =======================================================================
-      // MODUL 2: KONSELING ANONIM (AES-256-GCM)
-      // =======================================================================
+      /* ---------- MODUL 2: KONSELING ANONIM ---------- */
+      let studentTicketsCache = [];
+      let counselorTicketsCache = [];
+      let counselorFilter = "semua";
+      let activeReplyDocId = "";
+      let activeDeleteDocId = "";
+
+      function switchKonselingTab(tab) {
+        document.querySelectorAll("[data-konseling-tab]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-konseling-tab") === tab);
+        });
+        document.querySelectorAll("#page-konseling .tab-panel").forEach(function (p) {
+          p.classList.toggle("active", p.id === "konseling-panel-" + tab);
+        });
+        if (tab === "cek" && window.PikrCloud && window.PikrCloud.getState() === "ready") {
+          loadStudentTickets();
+        }
+      }
+
       document.querySelectorAll("[data-konseling-tab]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          const tab = btn.getAttribute("data-konseling-tab");
-          document.querySelectorAll("[data-konseling-tab]").forEach(function (b) {
-            b.classList.toggle("active", b === btn);
-          });
-          document.querySelectorAll("#page-konseling .tab-panel").forEach(function (p) {
-            p.classList.toggle("active", p.id === "konseling-panel-" + tab);
-          });
+          switchKonselingTab(btn.getAttribute("data-konseling-tab"));
         });
       });
 
+      // Live character counter
+      const curhatMsg = document.getElementById("curhat-message");
+      const curhatCount = document.getElementById("curhat-char-count");
+      if (curhatMsg && curhatCount) {
+        curhatMsg.addEventListener("input", function () {
+          curhatCount.textContent = curhatMsg.value.length + " / 5000";
+        });
+      }
+
+      // Kirim Curhat
       const curhatForm = document.getElementById("curhat-form");
-      const curhatError = document.getElementById("curhat-error");
-      const curhatSubmitBtn = document.getElementById("curhat-submit-btn");
-      const ticketConfirmBox = document.getElementById("ticket-confirm-box");
-      const newTicketCode = document.getElementById("new-ticket-code");
-      const newTicketJson = document.getElementById("new-ticket-json");
-      const copyCodeBtn = document.getElementById("copy-code-btn");
+      const curhatAlert = document.getElementById("curhat-alert");
+      const curhatSubmit = document.getElementById("curhat-submit");
+      const curhatSpinner = document.getElementById("curhat-submit-spinner");
+      const curhatLabel = document.getElementById("curhat-submit-label");
+      const ticketSuccessCard = document.getElementById("ticket-success-card");
+      const createdTicketCode = document.getElementById("created-ticket-code");
 
       if (curhatForm) {
         curhatForm.addEventListener("submit", async function (e) {
           e.preventDefault();
-          if (curhatError) curhatError.classList.add("hidden");
-
-          if (!HAS_WEB_CRYPTO) {
-            if (curhatError) {
-              curhatError.textContent = "Fitur enkripsi AES-256-GCM membutuhkan koneksi HTTPS (seperti GitHub Pages) atau localhost.";
-              curhatError.classList.remove("hidden");
-            }
+          if (curhatAlert) curhatAlert.classList.add("hidden");
+          const cat = document.getElementById("curhat-category").value;
+          const msg = curhatMsg ? curhatMsg.value.trim() : "";
+          if (!msg) {
+            if (curhatAlert) { curhatAlert.textContent = "Pesan curhat tidak boleh kosong."; curhatAlert.classList.remove("hidden"); }
+            return;
+          }
+          if (!window.PikrCloud) {
+            if (curhatAlert) { curhatAlert.textContent = "Modul Firebase belum termuat. Periksa koneksi internet."; curhatAlert.classList.remove("hidden"); }
             return;
           }
 
-          const category = document.getElementById("curhat-category").value;
-          const text = document.getElementById("curhat-text").value.trim();
-          const pin = document.getElementById("curhat-pin").value;
-          const checked = document.getElementById("curhat-privacy-check").checked;
-
-          if (!text) {
-            curhatError.textContent = "Pesan curhat tidak boleh kosong.";
-            curhatError.classList.remove("hidden");
-            return;
-          }
-          if (pin.length < 6) {
-            curhatError.textContent = "PIN Rahasia Tiket minimal 6 karakter.";
-            curhatError.classList.remove("hidden");
-            return;
-          }
-          if (!checked) {
-            curhatError.textContent = "Centang konfirmasi privasi terlebih dahulu.";
-            curhatError.classList.remove("hidden");
-            return;
-          }
-
-          curhatSubmitBtn.disabled = true;
-          curhatSubmitBtn.textContent = "Mengenkripsi pesan...";
+          curhatSubmit.disabled = true;
+          if (curhatSpinner) curhatSpinner.classList.remove("hidden");
+          if (curhatLabel) curhatLabel.textContent = "Mengirim ke Cloud...";
 
           try {
-            const list = readTickets();
-            const id = generateTicketId(list);
-            const now = new Date().toISOString();
-            const encryptedMessage = await encryptAESGCM(text, pin);
-
-            const ticket = {
-              id: id,
-              category: category,
-              status: "Tersimpan Terenkripsi — Menunggu Integrasi Cloud/Konselor",
-              createdAt: now,
-              encryptedMessage: encryptedMessage
-            };
-
-            list.unshift(ticket);
-            writeTickets(list);
-
-            if (newTicketCode) newTicketCode.textContent = "#" + id;
-            if (newTicketJson) newTicketJson.textContent = JSON.stringify(ticket, null, 2);
-            if (ticketConfirmBox) ticketConfirmBox.classList.remove("hidden");
-
+            const res = await window.PikrCloud.submitTicket(cat, msg);
+            if (createdTicketCode) createdTicketCode.textContent = "#" + res.ticketCode;
+            if (ticketSuccessCard) ticketSuccessCard.classList.remove("hidden");
             curhatForm.reset();
-            showToast("Tiket #" + id + " berhasil dienkripsi.", "success");
+            if (curhatCount) curhatCount.textContent = "0 / 5000";
+            showToast("Curhat berhasil dikirim secara anonim.", "success");
           } catch (err) {
-            curhatError.textContent = "Gagal mengenkripsi pesan. Pastikan browser mendukung Web Crypto API di HTTPS.";
-            curhatError.classList.remove("hidden");
+            const friendly = window.PikrCloud.mapError(err);
+            if (curhatAlert) { curhatAlert.textContent = friendly; curhatAlert.classList.remove("hidden"); }
+            showToast("Gagal mengirim curhat.", "error");
           } finally {
-            curhatSubmitBtn.disabled = false;
-            curhatSubmitBtn.textContent = "Enkripsi & Simpan Tiket";
+            curhatSubmit.disabled = false;
+            if (curhatSpinner) curhatSpinner.classList.add("hidden");
+            if (curhatLabel) curhatLabel.textContent = "Kirim Curhat Anonim";
           }
         });
       }
 
-      if (copyCodeBtn && newTicketCode) {
-        copyCodeBtn.addEventListener("click", function () {
-          const code = newTicketCode.textContent.trim();
-          const tmp = document.createElement("input");
-          tmp.value = code;
-          document.body.appendChild(tmp);
-          tmp.select();
-          try { document.execCommand("copy"); } catch (e) {}
-          document.body.removeChild(tmp);
-          showToast("Kode " + code + " disalin.", "info");
+      const copyTicketBtn = document.getElementById("copy-ticket-btn");
+      if (copyTicketBtn && createdTicketCode) {
+        copyTicketBtn.addEventListener("click", function () {
+          copyText(createdTicketCode.textContent.trim(), "Kode tiket disalin.");
+        });
+      }
+      const shortcutCheckBtn = document.getElementById("shortcut-check-btn");
+      if (shortcutCheckBtn) {
+        shortcutCheckBtn.addEventListener("click", function () { switchKonselingTab("cek"); });
+      }
+
+      // Render Kartu Tiket Aman (100% textContent)
+      function buildTicketCard(ticket, isCounselor) {
+        const card = el("article", "ticket-card");
+        const head = el("div", "row-between");
+        const left = el("div", "stack-xs");
+        left.appendChild(el("div", "ticket-code", "#" + (ticket.ticketCode || "—")));
+        left.appendChild(el("span", "text-xs text-muted", (ticket.category || "Umum") + " · " + formatTimestamp(ticket.createdAt)));
+        const isReplied = ticket.status === "dibalas";
+        const badge = el("span", "badge " + (isReplied ? "" : "amber"), isReplied ? "Sudah Dibalas" : "Menunggu Balasan");
+        head.appendChild(left);
+        head.appendChild(badge);
+        card.appendChild(head);
+
+        const msgWrap = el("div", "stack-xs");
+        msgWrap.appendChild(el("span", "text-xs", "Pesan:"));
+        msgWrap.appendChild(el("div", "ticket-msg", ticket.message || ""));
+        card.appendChild(msgWrap);
+
+        if (isReplied && ticket.reply) {
+          const repWrap = el("div", "stack-xs");
+          repWrap.appendChild(el("span", "text-xs", "Balasan Konselor PIK-R (" + formatTimestamp(ticket.repliedAt) + "):"));
+          repWrap.appendChild(el("div", "ticket-reply", ticket.reply));
+          card.appendChild(repWrap);
+        }
+
+        if (isCounselor) {
+          const actions = el("div", "row-wrap");
+          const repBtn = el("button", "btn btn-primary btn-sm", isReplied ? "Edit Balasan" : "Balas Tiket");
+          repBtn.type = "button";
+          repBtn.addEventListener("click", function () { openReplyModal(ticket); });
+          const delBtn = el("button", "btn btn-danger-soft btn-sm", "Hapus Tiket");
+          delBtn.type = "button";
+          delBtn.addEventListener("click", function () { openDeleteModal(ticket); });
+          actions.appendChild(repBtn);
+          actions.appendChild(delBtn);
+          card.appendChild(actions);
+        }
+        return card;
+      }
+
+      // Tab Cek Balasan (Siswa)
+      const studentContainer = document.getElementById("student-tickets-container");
+      const studentFilterInput = document.getElementById("student-filter-code");
+      const loadMyBtn = document.getElementById("load-my-tickets-btn");
+
+      function renderStudentTickets() {
+        if (!studentContainer) return;
+        studentContainer.innerHTML = "";
+        const q = studentFilterInput ? studentFilterInput.value.trim().toUpperCase().replace(/^#/, "") : "";
+        const filtered = studentTicketsCache.filter(function (t) {
+          return !q || String(t.ticketCode || "").toUpperCase().indexOf(q) !== -1;
+        });
+        if (filtered.length === 0) {
+          const empty = el("div", "card");
+          empty.style.textAlign = "center";
+          empty.style.padding = "2rem 1rem";
+          empty.appendChild(el("p", "text-sm text-sec", studentTicketsCache.length === 0 ? "Belum ada tiket yang dikirim dari sesi browser ini." : "Tidak ada tiket yang cocok dengan filter kode tersebut."));
+          studentContainer.appendChild(empty);
+          return;
+        }
+        filtered.forEach(function (t) { studentContainer.appendChild(buildTicketCard(t, false)); });
+      }
+
+      async function loadStudentTickets() {
+        if (!window.PikrCloud || !studentContainer) return;
+        if (loadMyBtn) { loadMyBtn.disabled = true; loadMyBtn.textContent = "Memuat..."; }
+        try {
+          studentTicketsCache = await window.PikrCloud.fetchMyTickets();
+          renderStudentTickets();
+        } catch (err) {
+          studentContainer.innerHTML = "";
+          const alert = el("div", "callout callout-terra", window.PikrCloud.mapError(err));
+          studentContainer.appendChild(alert);
+        } finally {
+          if (loadMyBtn) { loadMyBtn.disabled = false; loadMyBtn.textContent = "Muat Tiket Saya"; }
+        }
+      }
+
+      if (loadMyBtn) loadMyBtn.addEventListener("click", loadStudentTickets);
+      if (studentFilterInput) studentFilterInput.addEventListener("input", renderStudentTickets);
+
+      // Panel Konselor
+      const loginView = document.getElementById("counselor-login-view");
+      const dashView = document.getElementById("counselor-dashboard-view");
+      const loginForm = document.getElementById("counselor-login-form");
+      const loginErr = document.getElementById("counselor-login-error");
+      const loginBtn = document.getElementById("counselor-login-btn");
+      const uidHelp = document.getElementById("counselor-uid-help");
+      const uidVal = document.getElementById("counselor-uid-value");
+      const copyUidBtn = document.getElementById("copy-uid-btn");
+      const togglePwdBtn = document.getElementById("toggle-counselor-pwd");
+      const activeEmailEl = document.getElementById("counselor-active-email");
+      const cList = document.getElementById("counselor-tickets-list");
+      const cSearch = document.getElementById("counselor-search");
+      const cRefresh = document.getElementById("counselor-refresh-btn");
+      const cLogout = document.getElementById("counselor-logout-btn");
+
+      if (togglePwdBtn) {
+        togglePwdBtn.addEventListener("click", function () {
+          const inp = document.getElementById("counselor-password");
+          if (!inp) return;
+          inp.type = inp.type === "password" ? "text" : "password";
+        });
+      }
+      if (copyUidBtn && uidVal) {
+        copyUidBtn.addEventListener("click", function () {
+          copyText(uidVal.textContent.trim(), "UID berhasil disalin.");
         });
       }
 
-      // Cek Balasan & Dekripsi
-      const checkForm = document.getElementById("check-form");
-      const checkResult = document.getElementById("check-result");
-      const checkSubmitBtn = document.getElementById("check-submit-btn");
+      function renderCounselorTickets() {
+        if (!cList) return;
+        const total = counselorTicketsCache.length;
+        const waiting = counselorTicketsCache.filter(function (t) { return t.status !== "dibalas"; }).length;
+        const replied = total - waiting;
+        const kT = document.getElementById("kpi-total");
+        const kW = document.getElementById("kpi-waiting");
+        const kR = document.getElementById("kpi-replied");
+        if (kT) kT.textContent = String(total);
+        if (kW) kW.textContent = String(waiting);
+        if (kR) kR.textContent = String(replied);
 
-      if (checkForm && checkResult) {
-        checkForm.addEventListener("submit", async function (e) {
+        const q = cSearch ? cSearch.value.trim().toLowerCase() : "";
+        const filtered = counselorTicketsCache.filter(function (t) {
+          const matchStatus = counselorFilter === "semua" || t.status === counselorFilter;
+          const matchQuery = !q || String(t.ticketCode || "").toLowerCase().indexOf(q) !== -1 || String(t.category || "").toLowerCase().indexOf(q) !== -1;
+          return matchStatus && matchQuery;
+        });
+
+        cList.innerHTML = "";
+        if (filtered.length === 0) {
+          const empty = el("div", "card");
+          empty.style.textAlign = "center";
+          empty.style.padding = "2rem 1rem";
+          empty.appendChild(el("p", "text-sm text-sec", "Belum ada tiket pada filter ini."));
+          cList.appendChild(empty);
+          return;
+        }
+        filtered.forEach(function (t) { cList.appendChild(buildTicketCard(t, true)); });
+      }
+
+      async function loadCounselorTickets() {
+        if (!window.PikrCloud) return;
+        if (cRefresh) { cRefresh.disabled = true; cRefresh.textContent = "Memuat..."; }
+        try {
+          counselorTicketsCache = await window.PikrCloud.fetchAllTickets();
+          renderCounselorTickets();
+        } catch (err) {
+          showToast(window.PikrCloud.mapError(err), "error");
+        } finally {
+          if (cRefresh) { cRefresh.disabled = false; cRefresh.textContent = "Muat Ulang"; }
+        }
+      }
+
+      function showCounselorDashboard(email) {
+        if (loginView) loginView.classList.add("hidden");
+        if (dashView) dashView.classList.remove("hidden");
+        if (activeEmailEl) activeEmailEl.textContent = email || "Konselor Terdaftar";
+        loadCounselorTickets();
+      }
+
+      function showCounselorLogin() {
+        if (dashView) dashView.classList.add("hidden");
+        if (loginView) loginView.classList.remove("hidden");
+      }
+
+      window.addEventListener("pikr:auth-change", function (e) {
+        const d = e.detail;
+        if (d && d.isCounselor && d.user) {
+          showCounselorDashboard(d.user.email);
+        } else {
+          showCounselorLogin();
+        }
+      });
+
+      if (loginForm) {
+        loginForm.addEventListener("submit", async function (e) {
           e.preventDefault();
+          if (loginErr) loginErr.classList.add("hidden");
+          if (uidHelp) uidHelp.classList.add("hidden");
+          const email = document.getElementById("counselor-email").value.trim();
+          const pwd = document.getElementById("counselor-password").value;
+          if (!window.PikrCloud) return;
 
-          if (!HAS_WEB_CRYPTO) {
-            checkResult.innerHTML =
-              '<div class="callout callout-warn"><span>Fitur dekripsi AES-256-GCM membutuhkan HTTPS (GitHub Pages) atau localhost.</span></div>';
-            return;
-          }
-
-          const code = document.getElementById("check-code").value.trim().toUpperCase().replace(/^#/, "");
-          const pin = document.getElementById("check-pin").value;
-          const list = readTickets();
-          const ticket = list.find(function (t) { return t.id.toUpperCase() === code; });
-
-          if (!ticket) {
-            checkResult.innerHTML =
-              '<div class="callout callout-info"><span>Kode tiket <strong>#' + escapeHTML(code) + '</strong> tidak ditemukan di penyimpanan lokal perangkat ini.</span></div>';
-            return;
-          }
-
-          checkSubmitBtn.disabled = true;
-          checkSubmitBtn.textContent = "Memverifikasi...";
-
+          loginBtn.disabled = true;
+          loginBtn.textContent = "Memverifikasi...";
           try {
-            const plain = await decryptAESGCM(ticket.encryptedMessage, pin);
-            checkResult.innerHTML =
-              '<div class="stack-md">' +
-                '<div class="row-between">' +
-                  '<span class="badge">Integritas GCM Valid</span>' +
-                  '<span class="badge sky">' + escapeHTML(ticket.category) + '</span>' +
-                '</div>' +
-                '<div>' +
-                  '<div class="ticket-code">#' + escapeHTML(ticket.id) + '</div>' +
-                  '<p class="text-xs text-muted">Disimpan: ' + escapeHTML(formatDate(ticket.createdAt)) + '</p>' +
-                '</div>' +
-                '<div class="callout callout-info"><span><strong>Status:</strong> ' + escapeHTML(ticket.status) + '</span></div>' +
-                '<div class="stack-sm">' +
-                  '<strong class="text-sm">Isi Curhat (Terdekripsi):</strong>' +
-                  '<div class="decrypted-message">' + escapeHTML(plain) + '</div>' +
-                '</div>' +
-                '<details class="json-box">' +
-                  '<summary><span>Lihat Paket Data Terenkripsi (JSON)</span><span>▾</span></summary>' +
-                  '<pre>' + escapeHTML(JSON.stringify(ticket, null, 2)) + '</pre>' +
-                '</details>' +
-                '<button type="button" id="delete-this-ticket-btn" class="btn btn-danger-soft btn-sm btn-block">Hapus Tiket Ini</button>' +
-              '</div>';
-
-            const delBtn = document.getElementById("delete-this-ticket-btn");
-            if (delBtn) {
-              delBtn.addEventListener("click", function () {
-                openConfirm(
-                  "Hapus Tiket #" + ticket.id + "?",
-                  "Paket tiket terenkripsi ini akan dihapus dari penyimpanan lokal perangkat.",
-                  function () {
-                    const updated = readTickets().filter(function (t) { return t.id !== ticket.id; });
-                    writeTickets(updated);
-                    checkResult.innerHTML =
-                      '<div class="stack-sm" style="text-align:center;padding:2rem 1rem;"><strong>Tiket telah dihapus.</strong></div>';
-                    showToast("Tiket #" + ticket.id + " dihapus.", "success");
-                  }
-                );
-              });
+            const res = await window.PikrCloud.loginCounselor(email, pwd);
+            if (!res.ok && res.notRegistered) {
+              if (uidVal) uidVal.textContent = res.uid;
+              if (uidHelp) uidHelp.classList.remove("hidden");
+            } else if (res.ok) {
+              loginForm.reset();
+              showCounselorDashboard(res.user.email);
+              showToast("Berhasil masuk ke Panel Konselor.", "success");
             }
           } catch (err) {
-            checkResult.innerHTML =
-              '<div class="callout callout-warn"><span><strong>Dekripsi Gagal:</strong> PIN rahasia tiket tidak cocok atau paket data terenkripsi telah berubah.</span></div>';
+            if (loginErr) { loginErr.textContent = window.PikrCloud.mapError(err); loginErr.classList.remove("hidden"); }
           } finally {
-            checkSubmitBtn.disabled = false;
-            checkSubmitBtn.textContent = "Buka Tiket";
+            loginBtn.disabled = false;
+            loginBtn.textContent = "Masuk sebagai Konselor";
           }
         });
       }
 
-      // =======================================================================
-      // MODUL 3: SELF-SCREENING MANDIRI (8 PERTANYAAN)
-      // =======================================================================
+      document.querySelectorAll("[data-cfilter]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          counselorFilter = chip.getAttribute("data-cfilter");
+          document.querySelectorAll("[data-cfilter]").forEach(function (c) { c.classList.toggle("active", c === chip); });
+          renderCounselorTickets();
+        });
+      });
+      if (cSearch) cSearch.addEventListener("input", renderCounselorTickets);
+      if (cRefresh) cRefresh.addEventListener("click", loadCounselorTickets);
+      if (cLogout) {
+        cLogout.addEventListener("click", async function () {
+          if (window.PikrCloud) await window.PikrCloud.logout();
+          counselorTicketsCache = [];
+          showCounselorLogin();
+          showToast("Anda telah keluar dari Panel Konselor.", "info");
+        });
+      }
+
+      // Modal Balas Tiket
+      const replyModal = document.getElementById("reply-modal");
+      const replyMeta = document.getElementById("reply-modal-meta");
+      const replyStudentMsg = document.getElementById("reply-modal-student-msg");
+      const replyTextarea = document.getElementById("reply-modal-textarea");
+      const replyCharCount = document.getElementById("reply-char-count");
+      const replySaveBtn = document.getElementById("reply-modal-save");
+      const replyForm = document.getElementById("reply-modal-form");
+
+      function openReplyModal(ticket) {
+        activeReplyDocId = ticket.id;
+        if (replyMeta) replyMeta.textContent = "#" + ticket.ticketCode + " · " + ticket.category;
+        if (replyStudentMsg) replyStudentMsg.textContent = ticket.message || "";
+        if (replyTextarea) {
+          replyTextarea.value = ticket.reply || "";
+          if (replyCharCount) replyCharCount.textContent = replyTextarea.value.length + " / 5000";
+        }
+        if (replyModal) replyModal.classList.add("open");
+      }
+      function closeReplyModal() {
+        if (replyModal) replyModal.classList.remove("open");
+        activeReplyDocId = "";
+      }
+      if (replyTextarea && replyCharCount) {
+        replyTextarea.addEventListener("input", function () {
+          replyCharCount.textContent = replyTextarea.value.length + " / 5000";
+        });
+      }
+      ["reply-modal-close", "reply-modal-cancel"].forEach(function (id) {
+        const node = document.getElementById(id);
+        if (node) node.addEventListener("click", closeReplyModal);
+      });
+      if (replyModal) {
+        replyModal.addEventListener("click", function (e) { if (e.target === replyModal) closeReplyModal(); });
+      }
+      if (replyForm) {
+        replyForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const text = replyTextarea ? replyTextarea.value.trim() : "";
+          if (!text || !activeReplyDocId || !window.PikrCloud) return;
+          replySaveBtn.disabled = true;
+          replySaveBtn.textContent = "Menyimpan...";
+          try {
+            await window.PikrCloud.replyTicket(activeReplyDocId, text);
+            closeReplyModal();
+            await loadCounselorTickets();
+            showToast("Balasan berhasil disimpan.", "success");
+          } catch (err) {
+            showToast(window.PikrCloud.mapError(err), "error");
+          } finally {
+            replySaveBtn.disabled = false;
+            replySaveBtn.textContent = "Simpan Balasan";
+          }
+        });
+      }
+
+      // Modal Hapus Tiket
+      const delModal = document.getElementById("delete-modal");
+      const delText = document.getElementById("delete-modal-text");
+      const delConfirm = document.getElementById("delete-modal-confirm");
+      const delCancel = document.getElementById("delete-modal-cancel");
+
+      function openDeleteModal(ticket) {
+        activeDeleteDocId = ticket.id;
+        if (delText) delText.textContent = "Tiket #" + ticket.ticketCode + " akan dihapus secara permanen dari Cloud Firestore.";
+        if (delModal) delModal.classList.add("open");
+      }
+      function closeDeleteModal() {
+        if (delModal) delModal.classList.remove("open");
+        activeDeleteDocId = "";
+      }
+      if (delCancel) delCancel.addEventListener("click", closeDeleteModal);
+      if (delModal) delModal.addEventListener("click", function (e) { if (e.target === delModal) closeDeleteModal(); });
+      if (delConfirm) {
+        delConfirm.addEventListener("click", async function () {
+          if (!activeDeleteDocId || !window.PikrCloud) return;
+          delConfirm.disabled = true;
+          delConfirm.textContent = "Menghapus...";
+          try {
+            await window.PikrCloud.deleteTicket(activeDeleteDocId);
+            closeDeleteModal();
+            await loadCounselorTickets();
+            showToast("Tiket berhasil dihapus.", "success");
+          } catch (err) {
+            showToast(window.PikrCloud.mapError(err), "error");
+          } finally {
+            delConfirm.disabled = false;
+            delConfirm.textContent = "Ya, Hapus";
+          }
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { closeReplyModal(); closeDeleteModal(); }
+      });
+
+      /* ---------- MODUL 3: SELF-SCREENING (8 PERTANYAAN) ---------- */
       const QUESTIONS = [
-        "Seberapa sering kamu merasa kewalahan dengan tugas sekolah atau kegiatan harian?",
-        "Seberapa sering kamu sulit berhenti memikirkan kekhawatiran tentang hari esok?",
-        "Seberapa sering kualitas tidurmu terganggu karena pikiran yang menumpuk?",
-        "Seberapa sering kamu merasa mudah tersinggung atau lelah menghadapi hal kecil?",
-        "Seberapa sering tubuhmu terasa lelah meski tidak melakukan aktivitas berat?",
-        "Seberapa sering kamu sulit berkonsentrasi saat belajar atau membaca?",
-        "Seberapa sering kamu ingin menarik diri dari teman atau lingkungan sekitar?",
-        "Seberapa sering kamu kehilangan semangat melakukan hal yang biasanya kamu sukai?"
+        "Seberapa sering kualitas tidurmu terganggu karena memikirkan suatu hal?",
+        "Seberapa sering kamu merasa kewalahan dengan tugas sekolah atau tanggung jawab harian?",
+        "Seberapa sering kamu kesulitan berkonsentrasi saat belajar atau mendengarkan?",
+        "Seberapa sering tubuh atau pikiranmu terasa tegang dan sulit rileks?",
+        "Seberapa sering kamu merasa mudah tersinggung terhadap hal-hal kecil?",
+        "Seberapa sering kamu merasa lelah secara emosional meski sudah beristirahat?",
+        "Seberapa sering kamu kehilangan motivasi untuk melakukan aktivitas yang biasa disukai?",
+        "Seberapa sering kamu merasa ingin menjauh atau lelah berinteraksi sosial?"
       ];
-      const OPTS = [
+      const OPTIONS = [
         { label: "Tidak Pernah", val: 0 },
-        { label: "Kadang-kadang", val: 1 },
-        { label: "Cukup Sering", val: 2 },
-        { label: "Hampir Selalu", val: 3 }
+        { label: "Jarang", val: 1 },
+        { label: "Sering", val: 2 },
+        { label: "Hampir Setiap Hari", val: 3 }
       ];
+      const sList = document.getElementById("screening-questions");
+      const sLabel = document.getElementById("screening-progress-label");
+      const sFill = document.getElementById("screening-progress-fill");
+      const sForm = document.getElementById("screening-form");
+      const sReset = document.getElementById("screening-reset-btn");
+      const sResult = document.getElementById("screening-result");
 
-      const screeningList = document.getElementById("screening-list");
-      const screeningProgressText = document.getElementById("screening-progress-text");
-      const screeningProgressFill = document.getElementById("screening-progress-fill");
-      const screeningForm = document.getElementById("screening-form");
-      const screeningResetBtn = document.getElementById("screening-reset-btn");
-      const screeningResult = document.getElementById("screening-result");
-
-      function updateScreeningProgress() {
-        let done = 0;
+      function updateScreening() {
+        let count = 0;
         QUESTIONS.forEach(function (_, idx) {
-          if (document.querySelector('input[name="sq-' + idx + '"]:checked')) {
-            done += 1;
-            const card = document.getElementById("sq-card-" + idx);
-            if (card) card.classList.remove("highlight-missing");
+          if (document.querySelector('input[name="q-' + idx + '"]:checked')) {
+            count += 1;
+            const c = document.getElementById("q-card-" + idx);
+            if (c) c.classList.remove("missing");
           }
         });
-        const pct = Math.round((done / QUESTIONS.length) * 100);
-        if (screeningProgressText) screeningProgressText.textContent = done + " dari " + QUESTIONS.length + " terjawab";
-        if (screeningProgressFill) screeningProgressFill.style.width = pct + "%";
+        if (sLabel) sLabel.textContent = count + " / " + QUESTIONS.length;
+        if (sFill) sFill.style.width = Math.round((count / QUESTIONS.length) * 100) + "%";
       }
 
-      if (screeningList) {
-        screeningList.innerHTML = QUESTIONS.map(function (q, idx) {
-          const optsHtml = OPTS.map(function (o) {
-            return (
-              '<label class="q-opt">' +
-                '<input type="radio" name="sq-' + idx + '" value="' + o.val + '" />' +
-                '<span>' + o.label + '</span>' +
-              '</label>'
-            );
-          }).join("");
-          return (
-            '<div class="q-card" id="sq-card-' + idx + '">' +
-              '<div class="q-head">' +
-                '<span class="q-num">' + (idx + 1) + '</span>' +
-                '<p class="q-text">' + q + '</p>' +
-              '</div>' +
-              '<div class="q-opts">' + optsHtml + '</div>' +
-            '</div>'
-          );
-        }).join("");
+      if (sList) {
+        QUESTIONS.forEach(function (q, idx) {
+          const card = el("div", "q-card");
+          card.id = "q-card-" + idx;
+          const head = el("div", "q-head");
+          head.appendChild(el("span", "q-num", String(idx + 1)));
+          head.appendChild(el("p", "q-title", q));
+          card.appendChild(head);
 
-        screeningList.querySelectorAll('input[type="radio"]').forEach(function (r) {
-          r.addEventListener("change", updateScreeningProgress);
+          const opts = el("div", "q-opts");
+          OPTIONS.forEach(function (o) {
+            const lbl = el("label", "q-opt");
+            const inp = el("input");
+            inp.type = "radio";
+            inp.name = "q-" + idx;
+            inp.value = String(o.val);
+            inp.addEventListener("change", updateScreening);
+            lbl.appendChild(inp);
+            lbl.appendChild(el("span", "", o.label));
+            opts.appendChild(lbl);
+          });
+          card.appendChild(opts);
+          sList.appendChild(card);
         });
       }
 
       function resetScreening() {
-        if (screeningForm) screeningForm.reset();
-        document.querySelectorAll(".q-card").forEach(function (c) { c.classList.remove("highlight-missing"); });
-        if (screeningResult) screeningResult.classList.add("hidden");
-        updateScreeningProgress();
+        if (sForm) sForm.reset();
+        document.querySelectorAll(".q-card").forEach(function (c) { c.classList.remove("missing"); });
+        if (sResult) sResult.classList.add("hidden");
+        updateScreening();
       }
 
-      if (screeningResetBtn) {
-        screeningResetBtn.addEventListener("click", function () {
-          resetScreening();
-          showToast("Refleksi telah direset.", "info");
-        });
-      }
+      if (sReset) sReset.addEventListener("click", function () { resetScreening(); showToast("Screening direset.", "info"); });
 
-      if (screeningForm && screeningResult) {
-        screeningForm.addEventListener("submit", function (e) {
+      if (sForm && sResult) {
+        sForm.addEventListener("submit", function (e) {
           e.preventDefault();
-          let score = 0;
-          let firstMissing = -1;
-
+          let score = 0, firstMissing = -1;
           QUESTIONS.forEach(function (_, idx) {
-            const picked = document.querySelector('input[name="sq-' + idx + '"]:checked');
-            if (picked) {
-              score += parseInt(picked.value, 10);
-            } else if (firstMissing === -1) {
-              firstMissing = idx;
-            }
+            const checked = document.querySelector('input[name="q-' + idx + '"]:checked');
+            if (checked) score += parseInt(checked.value, 10);
+            else if (firstMissing === -1) firstMissing = idx;
           });
-
           if (firstMissing !== -1) {
-            const card = document.getElementById("sq-card-" + firstMissing);
-            if (card) {
-              card.classList.add("highlight-missing");
-              card.scrollIntoView({ behavior: "smooth", block: "center" });
-            }
+            const c = document.getElementById("q-card-" + firstMissing);
+            if (c) { c.classList.add("missing"); c.scrollIntoView({ behavior: "smooth", block: "center" }); }
             showToast("Mohon lengkapi semua pertanyaan terlebih dahulu.", "info");
             return;
           }
 
-          let badgeClass = "";
-          let category = "";
-          let title = "";
-          let desc = "";
-
+          let badgeCls = "", level = "", title = "", desc = "";
           if (score <= 7) {
-            badgeClass = "";
-            category = "Terkendali / Ringan";
+            level = "Ringan";
             title = "Ritmemu cukup terjaga dengan baik";
-            desc = "Beban pikiran dalam dua minggu terakhir tampak dalam tingkat ringan. Pertahankan waktu istirahat yang cukup dan kebiasaan sehat yang sudah kamu jalani.";
+            desc = "Tingkat stres dalam dua minggu terakhir tampak ringan. Pertahankan waktu tidur cukup, jeda istirahat, dan kebiasaan sehatmu.";
           } else if (score <= 15) {
-            badgeClass = "lavender";
-            category = "Stres Sedang";
-            title = "Waktunya jeda dan atur napas sejenak";
-            desc = "Tekanan terasa cukup menumpuk akhir-akhir ini. Cobalah mengatur prioritas satu per satu, beristirahat dari layar, dan gunakan Emotion Toolkit untuk membantu menenangkan diri.";
+            badgeCls = "amber";
+            level = "Sedang";
+            title = "Wajar terasa penuh, yuk ambil jeda sejenak";
+            desc = "Tekanan terasa cukup menumpuk. Atur prioritas satu per satu dan luangkan waktu mencoba Box Breathing atau Grounding di Emotion Toolkit.";
           } else {
-            badgeClass = "terra";
-            category = "Perlu Dukungan Lebih Lanjut";
+            badgeCls = "terra";
+            level = "Perlu Dukungan Lebih Lanjut";
             title = "Kamu tidak harus menghadapinya sendirian";
-            desc = "Hasil refleksi ini bukan diagnosis medis, namun menandakan bebanmu cukup berat. Pertimbangkan dengan hangat untuk bercerita kepada orang tua, wali, Pembina PIK-R, Guru BK, atau tenaga profesional.";
+            desc = "Hasil ini bukan diagnosis medis, tetapi menandakan bebanmu cukup berat. Pertimbangkan berbicara dengan Pembina PIK-R, Guru BK, orang tua/wali, atau tenaga profesional.";
           }
 
-          screeningResult.innerHTML =
-            '<div class="card stack-md">' +
-              '<span class="badge ' + badgeClass + '" style="align-self:flex-start;">Skor ' + score + ' / 24 · ' + category + '</span>' +
-              '<h2 style="font-size:1.5rem;">' + title + '</h2>' +
-              '<p class="text-sm text-secondary">' + desc + '</p>' +
-              '<div class="hero-actions">' +
-                '<button type="button" id="res-go-toolkit" class="btn btn-primary btn-sm">Buka Emotion Toolkit</button>' +
-                '<button type="button" id="res-go-konseling" class="btn btn-lavender btn-sm">Konseling Anonim</button>' +
-                '<button type="button" id="res-reset-btn" class="btn btn-ghost btn-sm">Ulangi Refleksi</button>' +
-              '</div>' +
-            '</div>';
-
-          screeningResult.classList.remove("hidden");
-          document.getElementById("res-go-toolkit").addEventListener("click", function () { navigateTo("toolkit"); });
-          document.getElementById("res-go-konseling").addEventListener("click", function () { navigateTo("konseling"); });
-          document.getElementById("res-reset-btn").addEventListener("click", resetScreening);
-          screeningResult.scrollIntoView({ behavior: "smooth", block: "center" });
+          sResult.innerHTML = "";
+          const box = el("div", "card stack-md");
+          const b = el("span", "badge " + badgeCls, "Skor " + score + " / 24 · " + level);
+          b.style.alignSelf = "flex-start";
+          box.appendChild(b);
+          box.appendChild(el("h2", "", title));
+          box.appendChild(el("p", "text-sm text-sec", desc));
+          const actions = el("div", "row-wrap");
+          const btnTk = el("button", "btn btn-primary btn-sm", "Buka Emotion Toolkit");
+          btnTk.type = "button";
+          btnTk.addEventListener("click", function () { navigateTo("toolkit"); });
+          const btnKs = el("button", "btn btn-lavender btn-sm", "Konseling Anonim");
+          btnKs.type = "button";
+          btnKs.addEventListener("click", function () { navigateTo("konseling"); });
+          const btnRs = el("button", "btn btn-ghost btn-sm", "Ulangi Screening");
+          btnRs.type = "button";
+          btnRs.addEventListener("click", resetScreening);
+          actions.appendChild(btnTk);
+          actions.appendChild(btnKs);
+          actions.appendChild(btnRs);
+          box.appendChild(actions);
+          sResult.appendChild(box);
+          sResult.classList.remove("hidden");
+          sResult.scrollIntoView({ behavior: "smooth", block: "center" });
         });
       }
     });
