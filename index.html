@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIK-R Adhipraba Garlic — Ruang Aman, Tenang &amp; Terjaga untuk Remaja</title>
+
+  <!--
+    CATATAN KEAMANAN (CSP):
+    Jangan aktifkan meta Content-Security-Policy ketat di file HTML tunggal tanpa 'unsafe-inline'
+    karena akan memblokir <style> dan <script> inline. Saat nanti kode dipisah ke file eksternal
+    (style.css & app.js) di HTTPS/CDN, kamu dapat mengaktifkan header CSP berikut:
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com;" />
+  -->
+
+  <style>
+    /* =========================================================================
+       1. VARIABEL DESAIN — BOTANICAL WELLNESS (PURE INTERNAL CSS)
+       ========================================================================= */
+    :root {
+      --bg-ivory: #FBF9F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F4F0E8;
+      --surface-sage: #EDF4F0;
+      --surface-lavender: #F2F1F8;
+      --surface-sky: #ECF4F7;
+      --surface-terra: #FAF0EC;
+
+      --border-soft: #E6E1D8;
+      --border-sage: #C6DBD0;
+      --border-lavender: #D5D2E8;
+      --border-sky: #C4DCE4;
+      --border-terra: #E8C7BA;
+
+      --text-main: #23302A;
+      --text-secondary: #4E5E56;
+      --text-muted: #708078;
+
+      --sage: #3B6A54;
+      --sage-dark: #2C5240;
+      --lavender: #676196;
+      --lavender-dark: #524D7D;
+      --sky: #4A7E91;
+      --sky-dark: #386373;
+      --terracotta: #B36B50;
+      --terracotta-dark: #94543D;
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --radius-pill: 9999px;
+
+      --shadow-sm: 0 2px 8px rgba(35, 48, 42, 0.05);
+      --shadow-md: 0 10px 26px rgba(35, 48, 42, 0.07);
+      --shadow-lg: 0 18px 40px rgba(35, 48, 42, 0.12);
+
+      --font-serif: Georgia, Cambria, "Times New Roman", serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background-color: var(--bg-ivory);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Elemen dekoratif latar — pointer-events: none agar tidak pernah menghalangi klik */
+    .bg-ornament {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(55px);
+      opacity: 0.55;
+    }
+    .bg-ornament-1 {
+      top: -120px;
+      left: -100px;
+      width: 360px;
+      height: 360px;
+      background: #DCEBE2;
+    }
+    .bg-ornament-2 {
+      top: 120px;
+      right: -120px;
+      width: 340px;
+      height: 340px;
+      background: #E7E4F4;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.24;
+      color: var(--text-main);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--sage);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+    .icon-sm { width: 17px; height: 17px; }
+    .icon-lg { width: 24px; height: 24px; }
+
+    /* =========================================================================
+       2. NAVBAR LENGKET (STICKY) & MENU HAMBURGER
+       ========================================================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 249, 245, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      text-align: left;
+      min-height: 44px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--sage);
+      color: #FBF9F5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: block;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: block;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      padding: 0.3rem;
+      border-radius: var(--radius-md);
+    }
+
+    .nav-item {
+      min-height: 40px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-item:hover {
+      color: var(--sage);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .nav-item.active {
+      background: var(--surface);
+      color: var(--sage);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-toggle:active {
+      transform: scale(0.96);
+    }
+
+    .mobile-menu {
+      display: none;
+      background: var(--bg-ivory);
+      border-top: 1px solid var(--border-soft);
+      padding: 0.85rem 1.25rem 1.15rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .mobile-nav-item {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius-sm);
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .mobile-nav-item.active {
+      background: var(--surface-sage);
+      color: var(--sage);
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       3. KOMPONEN UMUM (TOMBOL, KARTU, BADGE, CALLOUT)
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      padding: 0.72rem 1.3rem;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #FFFFFF;
+      box-shadow: 0 5px 14px rgba(59, 106, 84, 0.2);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--sage-dark); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--sage);
+      border: 1px solid var(--border-sage);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-sage); }
+
+    .btn-lavender {
+      background: var(--lavender);
+      color: #FFFFFF;
+      box-shadow: 0 5px 14px rgba(103, 97, 150, 0.2);
+    }
+    .btn-lavender:hover:not(:disabled) { background: var(--lavender-dark); }
+
+    .btn-sky {
+      background: var(--sky);
+      color: #FFFFFF;
+    }
+    .btn-sky:hover:not(:disabled) { background: var(--sky-dark); }
+
+    .btn-danger {
+      background: var(--terracotta);
+      color: #FFFFFF;
+    }
+    .btn-danger:hover:not(:disabled) { background: var(--terracotta-dark); }
+
+    .btn-danger-soft {
+      background: var(--surface-terra);
+      color: var(--terracotta);
+      border: 1px solid var(--border-terra);
+    }
+    .btn-danger-soft:hover:not(:disabled) { background: #F5E0D7; }
+
+    .btn-ghost {
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-soft);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: #EAE4D8;
+      color: var(--text-main);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.84rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-block { width: 100%; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.32rem 0.8rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--surface-sage);
+      color: var(--sage);
+      border: 1px solid var(--border-sage);
+    }
+    .badge.lavender {
+      background: var(--surface-lavender);
+      color: var(--lavender);
+      border-color: var(--border-lavender);
+    }
+    .badge.sky {
+      background: var(--surface-sky);
+      color: var(--sky);
+      border-color: var(--border-sky);
+    }
+    .badge.terra {
+      background: var(--surface-terra);
+      color: var(--terracotta);
+      border-color: var(--border-terra);
+    }
+
+    .callout {
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+    }
+    .callout-info {
+      background: var(--surface-sky);
+      border: 1px solid var(--border-sky);
+      color: #2B5260;
+    }
+    .callout-warn {
+      background: var(--surface-terra);
+      border: 1px solid var(--border-terra);
+      color: #7D442F;
+    }
+    .callout-sage {
+      background: var(--surface-sage);
+      border: 1px solid var(--border-sage);
+      color: var(--sage-dark);
+    }
+
+    /* =========================================================================
+       4. HALAMAN SPA
+       ========================================================================= */
+    main {
+      flex: 1;
+      padding: 1.75rem 0 3.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: pageFade 0.3s ease forwards;
+    }
+
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .page-title {
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      margin-top: 0.45rem;
+    }
+
+    .page-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      margin-top: 0.3rem;
+      max-width: 640px;
+    }
+
+    /* =========================================================================
+       5. BERANDA
+       ========================================================================= */
+    .hero {
+      background: linear-gradient(145deg, #FFFFFF 0%, var(--surface-sage) 55%, var(--surface-lavender) 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 2.2rem 1.6rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 2.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      align-items: flex-start;
+    }
+
+    .hero-title {
+      font-size: clamp(1.95rem, 4.4vw, 3.05rem);
+      max-width: 720px;
+    }
+
+    .hero-title span {
+      color: var(--sage);
+      font-style: italic;
+    }
+
+    .hero-desc {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 0.35rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .module-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .module-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-sage);
+    }
+
+    .module-card:active {
+      transform: scale(0.99);
+    }
+
+    .module-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.9rem;
+    }
+    .module-icon.sage { background: var(--surface-sage); color: var(--sage); }
+    .module-icon.lavender { background: var(--surface-lavender); color: var(--lavender); }
+    .module-icon.sky { background: var(--surface-sky); color: var(--sky); }
+
+    .module-card h3 {
+      font-size: 1.28rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .module-card p {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+    }
+
+    .module-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--sage);
+    }
+    .module-card.lavender-card .module-link-row { color: var(--lavender); }
+    .module-card.sky-card .module-link-row { color: var(--sky); }
+
+    .privacy-section {
+      margin-top: 2.75rem;
+    }
+
+    .privacy-box {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    /* =========================================================================
+       6. TAB INTERAKTIF
+       ========================================================================= */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      padding: 0.4rem;
+      border-radius: var(--radius-lg);
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-bar.cols-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .tab-btn {
+      min-height: 46px;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tab-btn:hover { color: var(--sage); }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--sage);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn.lavender.active {
+      color: var(--lavender);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active {
+      display: block;
+      animation: pageFade 0.25s ease forwards;
+    }
+
+    /* =========================================================================
+       7. MODUL 1: EMOTION TOOLKIT
+       ========================================================================= */
+    .breathing-wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.35rem;
+      padding: 0.75rem 0;
+    }
+
+    .breath-stage {
+      position: relative;
+      width: 248px;
+      height: 248px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0.25rem 0;
+    }
+
+    .breath-outline {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px dashed var(--border-sage);
+      background: rgba(237, 244, 240, 0.55);
+      pointer-events: none;
+    }
+
+    .breath-circle {
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #FFFFFF, #D8ECE1 72%, #C0DBCC 100%);
+      border: 1px solid var(--border-sage);
+      box-shadow: 0 12px 30px rgba(59, 106, 84, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 4s ease-in-out;
+      transform: scale(0.76);
+      user-select: none;
+    }
+
+    .breath-label {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--sage);
+    }
+
+    .breath-sec {
+      font-family: var(--font-serif);
+      font-size: 2.65rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--text-main);
+    }
+
+    .phase-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+      width: 100%;
+    }
+
+    .phase-step {
+      padding: 0.55rem 0.35rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .phase-step.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .breath-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .progress-box {
+      background: var(--surface-sky);
+      border: 1px solid var(--border-sky);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: #FFFFFF;
+      border: 1px solid var(--border-sky);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sky), var(--sage));
+      transition: width 0.25s ease;
+    }
+
+    .grounding-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .grounding-item {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .grounding-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .grounding-check-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 0.15rem;
+      accent-color: var(--sage);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .grounding-note {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 0.88rem;
+    }
+
+    .venting-textarea {
+      width: 100%;
+      min-height: 190px;
+      padding: 1.1rem;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border-lavender);
+      background: var(--bg-ivory);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      resize: vertical;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .venting-textarea:focus {
+      background: var(--surface);
+      border-color: var(--lavender);
+    }
+
+    .venting-dissolve {
+      animation: dissolveFade 1.15s ease forwards;
+    }
+
+    @keyframes dissolveFade {
+      0% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0px); }
+      55% { opacity: 0.4; transform: translateY(-8px) scale(0.98); filter: blur(3px); }
+      100% { opacity: 0; transform: translateY(-20px) scale(0.94); filter: blur(8px); }
+    }
+
+    /* =========================================================================
+       8. MODUL 2: FORM & KONSELING ANONIM
+       ========================================================================= */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.72rem 0.95rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-ivory);
+      color: var(--text-main);
+      font-size: 0.94rem;
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      background: var(--surface);
+      border-color: var(--lavender);
+    }
+
+    .form-textarea {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap .form-input {
+      padding-right: 3.1rem;
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .eye-btn:hover {
+      background: var(--surface-soft);
+      color: var(--text-main);
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .checkbox-label input {
+      width: 19px;
+      height: 19px;
+      margin-top: 0.1rem;
+      accent-color: var(--lavender);
+      flex-shrink: 0;
+    }
+
+    .ticket-box {
+      background: var(--surface-lavender);
+      border: 1.5px solid var(--border-lavender);
+      border-radius: var(--radius-xl);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .ticket-code-row {
+      background: var(--surface);
+      border: 1px solid var(--border-lavender);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .ticket-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      font-size: 1.18rem;
+      color: var(--lavender);
+      letter-spacing: 0.04em;
+    }
+
+    details.json-box {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    details.json-box summary {
+      padding: 0.75rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.json-box pre {
+      background: #1F2B26;
+      color: #CBE7D8;
+      padding: 0.9rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .decrypted-message {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      font-size: 0.93rem;
+      white-space: pre-line;
+      line-height: 1.65;
+    }
+
+    /* =========================================================================
+       9. MODUL 3: SELF-SCREENING
+       ========================================================================= */
+    .screening-bar {
+      position: sticky;
+      top: 74px;
+      z-index: 30;
+      background: rgba(251, 249, 245, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-sky);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      margin-bottom: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .q-card.highlight-missing {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(179, 107, 80, 0.16);
+    }
+
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .q-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-sky);
+      color: var(--sky);
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .q-text {
+      font-family: var(--font-serif);
+      font-size: 1.03rem;
+      font-weight: 700;
+    }
+
+    .q-opts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+    }
+
+    .q-opt {
+      position: relative;
+      display: block;
+      cursor: pointer;
+    }
+
+    .q-opt input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .q-opt span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 46px;
+      padding: 0.6rem 0.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-ivory);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .q-opt input:checked + span {
+      background: var(--sky);
+      border-color: var(--sky);
+      color: #FFFFFF;
+    }
+
+    /* =========================================================================
+       10. MODAL KUSTOM, TOAST & FOOTER
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(35, 48, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 1.6rem;
+      max-width: 430px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 250;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 340px;
+      width: calc(100% - 2.5rem);
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 0.82rem 1.05rem;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: var(--sage);
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.info { background: var(--lavender); }
+    .toast.error { background: var(--terracotta); }
+
+    footer {
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border-soft);
+      padding: 2.25rem 0 1.75rem;
+      margin-top: auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      align-items: flex-start;
+    }
+
+    .footer-link-btn {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      padding: 0.2rem 0;
+      min-height: 36px;
+    }
+    .footer-link-btn:hover { color: var(--sage); }
+
+    .footer-bottom {
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    /* Utilitas Layout */
+    .stack-sm { display: flex; flex-direction: column; gap: 0.6rem; }
+    .stack-md { display: flex; flex-direction: column; gap: 1.1rem; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem; }
+    .text-sm { font-size: 0.88rem; }
+    .text-xs { font-size: 0.79rem; }
+    .text-secondary { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+
+    /* Responsif */
+    @media (min-width: 640px) {
+      .hero { padding: 3rem 2.75rem; }
+      .tab-bar { grid-template-columns: repeat(3, 1fr); }
+      .q-opts { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .two-col { grid-template-columns: 1.2fr 0.8fr; }
+      .two-col.alt { grid-template-columns: 0.85fr 1.15fr; }
+      .footer-grid { grid-template-columns: 1.4fr 1fr 1.2fr; }
+    }
+
+    @media (min-width: 900px) {
+      .nav-desktop { display: flex; }
+      .nav-toggle { display: none; }
+      .mobile-menu { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ornamen latar dekoratif -->
+  <div class="bg-ornament bg-ornament-1" aria-hidden="true"></div>
+  <div class="bg-ornament bg-ornament-2" aria-hidden="true"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-wrap" aria-live="polite"></div>
+
+  <!-- Modal Konfirmasi Kustom (Hapus Tiket) -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card">
+      <h3 id="confirm-title" style="font-size: 1.2rem;">Konfirmasi Hapus</h3>
+      <p id="confirm-message" class="text-sm text-secondary"></p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-ghost btn-sm">Batal</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-danger btn-sm">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <button type="button" class="brand" data-nav="beranda" aria-label="Beranda PIK-R Adhipraba Garlic">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M12 21V9" />
+            <path d="M12 13C8 13 5 10 5 6c4 0 7 3 7 7Z" />
+            <path d="M12 11c4 0 7-3 7-7-4 0-7 3-7 7Z" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name" data-bind="orgName">PIK-R Adhipraba Garlic</span>
+          <span class="brand-sub" data-bind="tagline">Ruang Aman, Tenang &amp; Terjaga untuk Remaja</span>
+        </div>
+      </button>
+
+      <nav class="nav-desktop" aria-label="Navigasi Utama">
+        <button type="button" class="nav-item active" data-nav="beranda">Beranda</button>
+        <button type="button" class="nav-item" data-nav="toolkit">Toolkit</button>
+        <button type="button" class="nav-item" data-nav="konseling">Konseling</button>
+        <button type="button" class="nav-item" data-nav="screening">Screening</button>
+      </nav>
+
+      <button type="button" id="nav-toggle-btn" class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+        <svg id="icon-hamburger" class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg id="icon-close" class="icon hidden" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu" aria-label="Navigasi Mobile">
+      <button type="button" class="mobile-nav-item active" data-nav="beranda">Beranda</button>
+      <button type="button" class="mobile-nav-item" data-nav="toolkit">Emotion Toolkit</button>
+      <button type="button" class="mobile-nav-item" data-nav="konseling">Konseling Anonim</button>
+      <button type="button" class="mobile-nav-item" data-nav="screening">Self-Screening Mandiri</button>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA (SPA) ==================== -->
+  <main class="container">
+
+    <!-- ==================== 1. BERANDA ==================== -->
+    <section id="page-beranda" class="page active">
+      <div class="hero">
+        <span class="badge">Pusat Informasi dan Konseling Remaja</span>
+        <h1 class="hero-title">
+          Ruang Aman untuk <span>Bernapas</span>, Bercerita, dan Mengenal Diri.
+        </h1>
+        <p class="hero-desc">
+          Selamat datang di halaman resmi <strong data-bind="orgName">PIK-R Adhipraba Garlic</strong>. Saat pikiran terasa penuh dengan aktivitas sekolah, pertemanan, atau keluarga, kamu selalu bisa mengambil jeda dengan tenang dan terjaga.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-nav="toolkit">
+            Buka Emotion Toolkit
+          </button>
+          <button type="button" class="btn btn-secondary" data-nav="konseling">
+            Konseling Anonim
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <button type="button" class="module-card" data-nav="toolkit">
+          <div>
+            <div class="module-icon sage">
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M9.6 4.6A2 2 0 1 1 11 8H2m10.6 11.4A2 2 0 1 0 14 16H2m15.7-8.3A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+            </div>
+            <h3>Emotion Toolkit</h3>
+            <p>Latihan Box Breathing 4-4-4-4, checklist Grounding 5-4-3-2-1, dan Venting Box privat tanpa penyimpanan.</p>
+          </div>
+          <div class="module-link-row">
+            <span>Buka Modul</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </div>
+        </button>
+
+        <button type="button" class="module-card lavender-card" data-nav="konseling">
+          <div>
+            <div class="module-icon lavender">
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </div>
+            <h3>Konseling Anonim</h3>
+            <p>Tulis pesan tanpa nama asli yang dienkripsi langsung di browser memakai AES-256-GCM dan PIN rahasia tiket.</p>
+          </div>
+          <div class="module-link-row">
+            <span>Mulai Bercerita</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </div>
+        </button>
+
+        <button type="button" class="module-card sky-card" data-nav="screening">
+          <div>
+            <div class="module-icon sky">
+              <svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <h3>Self-Screening Stres</h3>
+            <p>8 pertanyaan refleksi ringan untuk mengenali kondisi emosionalmu dalam dua minggu terakhir secara mandiri.</p>
+          </div>
+          <div class="module-link-row">
+            <span>Mulai Refleksi</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </div>
+        </button>
+      </div>
+
+      <div class="privacy-section card">
+        <div class="stack-sm" style="margin-bottom: 1.25rem;">
+          <h2 style="font-size: 1.45rem;">Prinsip Privasi &amp; Keamanan</h2>
+          <p class="text-sm text-secondary">Dirancang agar setiap pengguna merasa tenang saat mengakses layanan dukungan sebaya.</p>
+        </div>
+        <div class="grid-3">
+          <div class="privacy-box">
+            <h3 style="font-size: 1.05rem;">Enkripsi AES-256-GCM</h3>
+            <p class="text-sm text-secondary">Pesan konseling dienkripsi di perangkat memakai Web Crypto API (PBKDF2 SHA-256 210.000 iterasi) sebelum disimpan.</p>
+          </div>
+          <div class="privacy-box">
+            <h3 style="font-size: 1.05rem;">Tanpa Pelacakan Identitas</h3>
+            <p class="text-sm text-secondary">Tidak meminta nama asli, alamat rumah, ataupun nomor telepon untuk menjaga anonimitas pengguna.</p>
+          </div>
+          <div class="privacy-box">
+            <h3 style="font-size: 1.05rem;">Penyimpanan Lokal Transparan</h3>
+            <p class="text-sm text-secondary">Data tiket saat ini disimpan secara lokal di perangkat hingga tahap integrasi Firebase Cloud diaktifkan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MODUL 1: EMOTION TOOLKIT ==================== -->
+    <section id="page-toolkit" class="page">
+      <div class="page-header">
+        <div>
+          <span class="badge">Modul 1 · Emotion Toolkit</span>
+          <h1 class="page-title">Latihan Tenang &amp; Regulasi Emosi</h1>
+          <p class="page-subtitle">Pilih metode relaksasi yang paling nyaman untuk membantumu kembali hadir dan tenang.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-nav="beranda">← Kembali ke Beranda</button>
+      </div>
+
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" data-toolkit-tab="breathing">Box Breathing (4-4-4-4)</button>
+        <button type="button" class="tab-btn" role="tab" data-toolkit-tab="grounding">Grounding 5-4-3-2-1</button>
+        <button type="button" class="tab-btn" role="tab" data-toolkit-tab="venting">Venting Box</button>
+      </div>
+
+      <!-- Tab A: Box Breathing -->
+      <div id="toolkit-panel-breathing" class="tab-panel active card">
+        <div class="breathing-wrap">
+          <div>
+            <h2 style="font-size: 1.4rem;">Pernapasan Kotak 4-4-4-4</h2>
+            <p class="text-sm text-secondary">Ikuti irama lingkaran. Setiap fase berlangsung 4 detik secara berulang.</p>
+          </div>
+
+          <div class="breath-stage">
+            <div class="breath-outline"></div>
+            <div id="breath-circle" class="breath-circle">
+              <span id="breath-label" class="breath-label">Siap Mulai</span>
+              <span id="breath-sec" class="breath-sec">4</span>
+            </div>
+          </div>
+
+          <div class="phase-row">
+            <div class="phase-step" data-phase="0">1. Tarik (4d)</div>
+            <div class="phase-step" data-phase="1">2. Tahan (4d)</div>
+            <div class="phase-step" data-phase="2">3. Hembus (4d)</div>
+            <div class="phase-step" data-phase="3">4. Tahan (4d)</div>
+          </div>
+
+          <div class="breath-controls">
+            <button type="button" id="breath-start-btn" class="btn btn-primary">Mulai</button>
+            <button type="button" id="breath-pause-btn" class="btn btn-secondary" disabled>Jeda</button>
+            <button type="button" id="breath-reset-btn" class="btn btn-ghost">Reset</button>
+            <span class="badge">Siklus Selesai: <strong id="breath-cycles">0</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab B: Grounding 5-4-3-2-1 -->
+      <div id="toolkit-panel-grounding" class="tab-panel card">
+        <div class="row-between" style="margin-bottom: 1rem;">
+          <div>
+            <h2 style="font-size: 1.4rem;">Checklist Grounding 5-4-3-2-1</h2>
+            <p class="text-sm text-secondary">Sadari sekitarmu melalui lima panca indra. Catatan bersifat opsional dan tidak disimpan.</p>
+          </div>
+          <button type="button" id="grounding-reset-btn" class="btn btn-ghost btn-sm">Reset Checklist</button>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Progres Latihan</span>
+            <span id="grounding-pct" style="color: var(--sky);">0% (0 / 5)</span>
+          </div>
+          <div class="progress-track">
+            <div id="grounding-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="grounding-list" class="grounding-list"></div>
+
+        <div id="grounding-complete" class="callout callout-sage hidden" style="margin-top: 1rem;">
+          <span>Selesai. Kamu telah menyelesaikan seluruh langkah grounding dan kembali hadir di momen ini.</span>
+        </div>
+      </div>
+
+      <!-- Tab C: Venting Box -->
+      <div id="toolkit-panel-venting" class="tab-panel card">
+        <div class="stack-md" style="max-width: 720px; margin: 0 auto;">
+          <div>
+            <h2 style="font-size: 1.4rem;">Venting Box Privat</h2>
+            <p class="text-sm text-secondary">Tuliskan apa saja yang terasa membebani. Pesan ini <strong>tidak pernah disimpan</strong> di perangkat maupun server.</p>
+          </div>
+
+          <textarea id="venting-input" class="venting-textarea" placeholder="Tulis bebas apa pun yang sedang kamu rasakan..."></textarea>
+
+          <div class="row-between">
+            <span class="text-xs text-muted">Akan terhapus sepenuhnya saat dilepaskan.</span>
+            <button type="button" id="venting-release-btn" class="btn btn-lavender">Lepaskan &amp; Hapus</button>
+          </div>
+
+          <div id="venting-message" class="callout callout-sage hidden">
+            <span>Tulisanmu telah dilepaskan dan dihapus sepenuhnya. Tarik napas pelan, kamu sudah berusaha sebaik mungkin hari ini.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MODUL 2: KONSELING ANONIM ==================== -->
+    <section id="page-konseling" class="page">
+      <div class="page-header">
+        <div>
+          <span class="badge lavender">Modul 2 · Konseling Anonim Terenkripsi</span>
+          <h1 class="page-title">Ruang Cerita Terenkripsi AES-256-GCM</h1>
+          <p class="page-subtitle">Versi ini menyimpan tiket terenkripsi secara lokal di perangkat (siap disambungkan ke Firebase Firestore pada tahap integrasi cloud).</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-nav="beranda">← Kembali ke Beranda</button>
+      </div>
+
+      <div id="crypto-notice" class="callout callout-warn hidden" style="margin-bottom: 1.25rem;">
+        <span>
+          <strong>Pemberitahuan Enkripsi:</strong> Fitur enkripsi <strong>AES-256-GCM (Web Crypto API)</strong> membutuhkan konteks aman seperti <strong>HTTPS</strong> (GitHub Pages) atau <strong>localhost</strong>. Seluruh tombol, menu, Emotion Toolkit, dan Self-Screening tetap berjalan penuh.
+        </span>
+      </div>
+
+      <div class="tab-bar cols-2" role="tablist">
+        <button type="button" class="tab-btn lavender active" role="tab" data-konseling-tab="kirim">Kirim Curhat</button>
+        <button type="button" class="tab-btn lavender" role="tab" data-konseling-tab="cek">Cek Balasan &amp; Status</button>
+      </div>
+
+      <!-- Tab Kirim Curhat -->
+      <div id="konseling-panel-kirim" class="tab-panel active">
+        <div class="two-col">
+          <form id="curhat-form" class="card stack-md">
+            <h2 style="font-size: 1.3rem;">Tulis Pesan Anonim</h2>
+
+            <div class="form-group">
+              <label for="curhat-category" class="form-label">Kategori</label>
+              <select id="curhat-category" class="form-select">
+                <option value="Akademik & Sekolah">Akademik &amp; Sekolah</option>
+                <option value="Pertemanan & Sosial">Pertemanan &amp; Sosial</option>
+                <option value="Keluarga">Keluarga</option>
+                <option value="Kesehatan Emosional">Kesehatan Emosional</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="curhat-text" class="form-label">Pesan</label>
+              <textarea id="curhat-text" class="form-textarea" required placeholder="Ceritakan apa yang sedang kamu rasakan..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="curhat-pin" class="form-label">PIN Rahasia Tiket (minimal 6 karakter)</label>
+              <div class="password-wrap">
+                <input type="password" id="curhat-pin" class="form-input" minlength="6" required autocomplete="new-password" placeholder="Buat PIN rahasia untuk membuka tiketmu" />
+                <button type="button" class="eye-btn" data-toggle-pass="curhat-pin" aria-label="Tampilkan atau sembunyikan PIN">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <label class="checkbox-label">
+              <input type="checkbox" id="curhat-privacy-check" required />
+              <span>Saya tidak menuliskan nama asli, alamat, nomor HP, atau data pribadi sensitif di dalam pesan ini.</span>
+            </label>
+
+            <div id="curhat-error" class="callout callout-warn hidden"></div>
+
+            <button type="submit" id="curhat-submit-btn" class="btn btn-lavender btn-block">Enkripsi &amp; Simpan Tiket</button>
+          </form>
+
+          <div class="stack-md">
+            <div id="ticket-confirm-box" class="ticket-box hidden">
+              <div class="row-between">
+                <span class="badge">Tersimpan Terenkripsi</span>
+                <span class="text-xs" style="color: var(--lavender); font-weight: 700;">AES-256-GCM</span>
+              </div>
+              <div>
+                <p class="text-xs text-secondary" style="font-weight: 700; margin-bottom: 0.35rem;">Kode Tiket Kamu:</p>
+                <div class="ticket-code-row">
+                  <span id="new-ticket-code" class="ticket-code">#PIKR-AG-000000</span>
+                  <button type="button" id="copy-code-btn" class="btn btn-lavender btn-sm">Salin Kode</button>
+                </div>
+              </div>
+              <p class="text-xs text-secondary">Simpan kode tiket dan PIN rahasiamu dengan baik. PIN tidak pernah disimpan sehingga pesan tidak bisa dipulihkan jika PIN hilang.</p>
+              <details class="json-box">
+                <summary><span>Lihat Paket Data Terenkripsi (JSON)</span><span>▾</span></summary>
+                <pre id="new-ticket-json"></pre>
+              </details>
+            </div>
+
+            <div class="callout callout-info">
+              <span>
+                <strong>Dukungan Sebaya Ringan:</strong> Layanan ini bukan layanan darurat seketika. Untuk situasi mendesak, segera hubungi Pembina PIK-R, Guru BK, orang tua/wali, atau orang dewasa tepercaya.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Cek Balasan & Status -->
+      <div id="konseling-panel-cek" class="tab-panel">
+        <div class="two-col alt">
+          <form id="check-form" class="card stack-md">
+            <h2 style="font-size: 1.3rem;">Buka Tiket Tersimpan</h2>
+            <p class="text-sm text-secondary">Masukkan kode tiket dan PIN rahasia yang kamu buat.</p>
+
+            <div class="form-group">
+              <label for="check-code" class="form-label">Kode Tiket</label>
+              <input type="text" id="check-code" class="form-input" required placeholder="Contoh: #PIKR-AG-AB12CD" style="font-family: ui-monospace, monospace; text-transform: uppercase;" />
+            </div>
+
+            <div class="form-group">
+              <label for="check-pin" class="form-label">PIN Rahasia Tiket</label>
+              <div class="password-wrap">
+                <input type="password" id="check-pin" class="form-input" required autocomplete="off" placeholder="Masukkan PIN tiket" />
+                <button type="button" class="eye-btn" data-toggle-pass="check-pin" aria-label="Tampilkan atau sembunyikan PIN">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" id="check-submit-btn" class="btn btn-lavender btn-block">Buka Tiket</button>
+          </form>
+
+          <div id="check-result" class="card">
+            <div class="stack-sm" style="text-align: center; padding: 2rem 1rem;">
+              <strong style="color: var(--text-main);">Belum Ada Tiket Dibuka</strong>
+              <p class="text-sm text-secondary">Masukkan kode tiket dan PIN untuk mendekripsi serta memverifikasi integritas pesan secara lokal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MODUL 3: SELF-SCREENING ==================== -->
+    <section id="page-screening" class="page">
+      <div class="page-header">
+        <div>
+          <span class="badge sky">Modul 3 · Self-Screening Mandiri</span>
+          <h1 class="page-title">Refleksi Kondisi Stres Ringan</h1>
+          <p class="page-subtitle">Jawab 8 pertanyaan refleksi berdasarkan dua minggu terakhir. Ini bukan diagnosis medis dan hasilnya dihitung lokal tanpa disimpan.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-nav="beranda">← Kembali ke Beranda</button>
+      </div>
+
+      <div class="screening-bar">
+        <div class="progress-meta" style="margin-bottom: 0.4rem;">
+          <span>Progres Pengisian</span>
+          <span id="screening-progress-text" style="color: var(--sky);">0 dari 8 terjawab</span>
+        </div>
+        <div class="progress-track">
+          <div id="screening-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <form id="screening-form">
+        <div id="screening-list"></div>
+        <div class="row-between" style="margin-top: 1.25rem;">
+          <button type="button" id="screening-reset-btn" class="btn btn-ghost">Ulangi Refleksi</button>
+          <button type="submit" class="btn btn-sky">Lihat Hasil Refleksi</button>
+        </div>
+      </form>
+
+      <div id="screening-result" class="hidden" style="margin-top: 1.5rem;"></div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="stack-sm">
+          <strong class="font-serif" style="font-size: 1.15rem;" data-bind="orgName">PIK-R Adhipraba Garlic</strong>
+          <p class="text-sm text-secondary" data-bind="tagline">Ruang Aman, Tenang &amp; Terjaga untuk Remaja</p>
+        </div>
+        <div class="stack-sm">
+          <strong class="text-sm">Navigasi Modul</strong>
+          <div class="footer-links">
+            <button type="button" class="footer-link-btn" data-nav="beranda">Beranda</button>
+            <button type="button" class="footer-link-btn" data-nav="toolkit">Emotion Toolkit</button>
+            <button type="button" class="footer-link-btn" data-nav="konseling">Konseling Anonim</button>
+            <button type="button" class="footer-link-btn" data-nav="screening">Self-Screening Mandiri</button>
+          </div>
+        </div>
+        <div class="stack-sm">
+          <strong class="text-sm">Catatan Privasi &amp; Dukungan</strong>
+          <p class="text-xs text-secondary">
+            Data curhat disimpan secara lokal di perangkat dan tidak dikirim ke server sebelum integrasi Firebase diaktifkan. Layanan ini adalah dukungan sebaya ringan, bukan layanan darurat seketika. Untuk situasi mendesak hubungi Pembina PIK-R, Guru BK, orang tua/wali, atau orang dewasa tepercaya.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 <span data-bind="orgName">PIK-R Adhipraba Garlic</span>. Hak cipta dilindungi.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT MANDIRI ==================== -->
+  <script>
+    /* =========================================================================
+       KONFIGURASI UTAMA (SIAP DIINTEGRASIKAN KE FIREBASE CLOUD NANTI)
+       ========================================================================= */
+    const SITE_CONFIG = {
+      orgName: "PIK-R Adhipraba Garlic",
+      tagline: "Ruang Aman, Tenang & Terjaga untuk Remaja"
+    };
+
+    const FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    const STORAGE_KEY = "pikr_adhipraba_garlic_tickets_v1";
+    const PBKDF2_ITERATIONS = 210000;
+    const HAS_WEB_CRYPTO = Boolean(window.isSecureContext && window.crypto && window.crypto.subtle);
+
+    /* Fallback memori bila localStorage tidak diizinkan (mode privat / iframe sandbox) */
+    let memoryTickets = [];
+
+    function readTickets() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return memoryTickets.slice();
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          memoryTickets = parsed;
+          return parsed;
+        }
+        return memoryTickets.slice();
+      } catch (e) {
+        return memoryTickets.slice();
+      }
+    }
+
+    function writeTickets(list) {
+      memoryTickets = list.slice();
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        /* Tetap aman menggunakan memoryTickets */
+      }
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str == null ? "" : String(str);
+      return div.innerHTML;
+    }
+
+    function formatDate(iso) {
+      try {
+        return new Date(iso).toLocaleString("id-ID", {
+          day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+        });
+      } catch (e) {
+        return iso;
+      }
+    }
+
+    function bytesToBase64(bytes) {
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function generateTicketId(existing) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let id = "";
+      do {
+        let suffix = "";
+        if (window.crypto && window.crypto.getRandomValues) {
+          const arr = new Uint8Array(6);
+          window.crypto.getRandomValues(arr);
+          for (let i = 0; i < arr.length; i++) suffix += chars[arr[i] % chars.length];
+        } else {
+          for (let i = 0; i < 6; i++) suffix += chars[Math.floor(Math.random() * chars.length)];
+        }
+        id = "PIKR-AG-" + suffix;
+      } while (existing.some(function (t) { return t.id === id; }));
+      return id;
+    }
+
+    async function deriveKey(pin, saltBytes, iterations) {
+      const enc = new TextEncoder();
+      const base = await window.crypto.subtle.importKey("raw", enc.encode(pin), "PBKDF2", false, ["deriveKey"]);
+      return window.crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: saltBytes, iterations: iterations, hash: "SHA-256" },
+        base,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"]
+      );
+    }
+
+    async function encryptAESGCM(plaintext, pin) {
+      const enc = new TextEncoder();
+      const salt = window.crypto.getRandomValues(new Uint8Array(16));
+      const iv = window.crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(pin, salt, PBKDF2_ITERATIONS);
+      const cipher = await window.crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, enc.encode(plaintext));
+      return {
+        alg: "PBKDF2-SHA256+AES-256-GCM",
+        iterations: PBKDF2_ITERATIONS,
+        salt: bytesToBase64(salt),
+        iv: bytesToBase64(iv),
+        data: bytesToBase64(new Uint8Array(cipher))
+      };
+    }
+
+    async function decryptAESGCM(packet, pin) {
+      const dec = new TextDecoder();
+      const salt = base64ToBytes(packet.salt);
+      const iv = base64ToBytes(packet.iv);
+      const data = base64ToBytes(packet.data);
+      const key = await deriveKey(pin, salt, packet.iterations || PBKDF2_ITERATIONS);
+      const plain = await window.crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, data);
+      return dec.decode(plain);
+    }
+
+    /* =========================================================================
+       INISIALISASI SELURUH INTERAKSI DI DALAM DOMContentLoaded
+       ========================================================================= */
+    document.addEventListener("DOMContentLoaded", function () {
+      // 1. Terapkan Identitas SITE_CONFIG
+      document.querySelectorAll("[data-bind]").forEach(function (el) {
+        const key = el.getAttribute("data-bind");
+        if (SITE_CONFIG[key]) el.textContent = SITE_CONFIG[key];
+      });
+
+      // 2. Toast Notifikasi
+      function showToast(msg, type) {
+        const wrap = document.getElementById("toast-container");
+        if (!wrap) return;
+        const t = document.createElement("div");
+        t.className = "toast " + (type || "");
+        t.textContent = msg;
+        wrap.appendChild(t);
+        requestAnimationFrame(function () { t.classList.add("show"); });
+        setTimeout(function () {
+          t.classList.remove("show");
+          setTimeout(function () { t.remove(); }, 260);
+        }, 3000);
+      }
+
+      // 3. Modal Konfirmasi Kustom
+      const confirmModal = document.getElementById("confirm-modal");
+      const confirmTitle = document.getElementById("confirm-title");
+      const confirmMsg = document.getElementById("confirm-message");
+      const confirmCancel = document.getElementById("confirm-cancel-btn");
+      const confirmOk = document.getElementById("confirm-ok-btn");
+      let onConfirmAction = null;
+
+      function openConfirm(title, message, callback) {
+        if (!confirmModal) return;
+        confirmTitle.textContent = title;
+        confirmMsg.textContent = message;
+        onConfirmAction = callback;
+        confirmModal.classList.add("open");
+      }
+
+      function closeConfirm() {
+        if (!confirmModal) return;
+        confirmModal.classList.remove("open");
+        onConfirmAction = null;
+      }
+
+      if (confirmCancel) confirmCancel.addEventListener("click", closeConfirm);
+      if (confirmOk) {
+        confirmOk.addEventListener("click", function () {
+          if (typeof onConfirmAction === "function") onConfirmAction();
+          closeConfirm();
+        });
+      }
+      if (confirmModal) {
+        confirmModal.addEventListener("click", function (e) {
+          if (e.target === confirmModal) closeConfirm();
+        });
+      }
+
+      // 4. Navigasi Mobile Hamburger
+      const navToggleBtn = document.getElementById("nav-toggle-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const iconHamburger = document.getElementById("icon-hamburger");
+      const iconClose = document.getElementById("icon-close");
+
+      function setMobileMenu(open) {
+        if (!mobileMenu || !navToggleBtn) return;
+        mobileMenu.classList.toggle("open", open);
+        navToggleBtn.setAttribute("aria-expanded", String(open));
+        if (iconHamburger) iconHamburger.classList.toggle("hidden", open);
+        if (iconClose) iconClose.classList.toggle("hidden", !open);
+      }
+
+      if (navToggleBtn) {
+        navToggleBtn.addEventListener("click", function () {
+          const isOpen = mobileMenu && mobileMenu.classList.contains("open");
+          setMobileMenu(!isOpen);
+        });
+      }
+
+      // 5. Navigasi SPA Berbasis class .active (aman di iframe / sandbox / file://)
+      const VALID_PAGES = ["beranda", "toolkit", "konseling", "screening"];
+      let breathInterval = null;
+
+      function pauseBreathing() {
+        if (breathInterval !== null) {
+          clearInterval(breathInterval);
+          breathInterval = null;
+        }
+        const startBtn = document.getElementById("breath-start-btn");
+        const pauseBtn = document.getElementById("breath-pause-btn");
+        if (startBtn) startBtn.disabled = false;
+        if (pauseBtn) pauseBtn.disabled = true;
+      }
+
+      function navigateTo(pageName) {
+        const target = VALID_PAGES.indexOf(pageName) !== -1 ? pageName : "beranda";
+
+        document.querySelectorAll(".page").forEach(function (sec) {
+          sec.classList.toggle("active", sec.id === "page-" + target);
+        });
+
+        document.querySelectorAll(".nav-item, .mobile-nav-item").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-nav") === target);
+        });
+
+        if (target !== "toolkit") pauseBreathing();
+        if (target === "konseling") {
+          const notice = document.getElementById("crypto-notice");
+          if (notice) notice.classList.toggle("hidden", HAS_WEB_CRYPTO);
+        }
+
+        setMobileMenu(false);
+
+        try {
+          window.history.replaceState(null, "", "#" + target);
+        } catch (e) {
+          /* Abaikan jika iframe sandbox membatasi history API */
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll("[data-nav]").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          navigateTo(el.getAttribute("data-nav"));
+        });
+      });
+
+      // Pembacaan hash awal yang aman
+      try {
+        const initial = (window.location.hash || "").replace("#", "").toLowerCase();
+        if (VALID_PAGES.indexOf(initial) !== -1) navigateTo(initial);
+      } catch (e) {
+        /* Gunakan halaman beranda default */
+      }
+
+      // 6. Toggle Lihat / Sembunyi PIN
+      document.querySelectorAll("[data-toggle-pass]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const id = btn.getAttribute("data-toggle-pass");
+          const input = document.getElementById(id);
+          if (!input) return;
+          const isPwd = input.type === "password";
+          input.type = isPwd ? "text" : "password";
+          btn.innerHTML = isPwd
+            ? '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.2 3.2M1 1l22 22"/></svg>'
+            : '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+        });
+      });
+
+      // =======================================================================
+      // MODUL 1: EMOTION TOOLKIT
+      // =======================================================================
+      document.querySelectorAll("[data-toolkit-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const tab = btn.getAttribute("data-toolkit-tab");
+          if (tab !== "breathing") pauseBreathing();
+          document.querySelectorAll("[data-toolkit-tab]").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          document.querySelectorAll("#page-toolkit .tab-panel").forEach(function (p) {
+            p.classList.toggle("active", p.id === "toolkit-panel-" + tab);
+          });
+        });
+      });
+
+      // Box Breathing (4-4-4-4)
+      const PHASES = [
+        { label: "Tarik Napas", scale: "scale(1.24)" },
+        { label: "Tahan", scale: "scale(1.24)" },
+        { label: "Hembuskan", scale: "scale(0.76)" },
+        { label: "Tahan", scale: "scale(0.76)" }
+      ];
+      let phaseIdx = 0;
+      let secLeft = 4;
+      let cycles = 0;
+
+      const breathCircle = document.getElementById("breath-circle");
+      const breathLabel = document.getElementById("breath-label");
+      const breathSec = document.getElementById("breath-sec");
+      const breathCyclesEl = document.getElementById("breath-cycles");
+      const breathStartBtn = document.getElementById("breath-start-btn");
+      const breathPauseBtn = document.getElementById("breath-pause-btn");
+      const breathResetBtn = document.getElementById("breath-reset-btn");
+
+      function updateBreathUI() {
+        const p = PHASES[phaseIdx];
+        if (breathLabel) breathLabel.textContent = p.label;
+        if (breathSec) breathSec.textContent = secLeft;
+        if (breathCircle) breathCircle.style.transform = p.scale;
+        document.querySelectorAll(".phase-step").forEach(function (el, idx) {
+          el.classList.toggle("active", idx === phaseIdx);
+        });
+      }
+
+      if (breathStartBtn) {
+        breathStartBtn.addEventListener("click", function () {
+          if (breathInterval !== null) clearInterval(breathInterval);
+          breathStartBtn.disabled = true;
+          if (breathPauseBtn) breathPauseBtn.disabled = false;
+          updateBreathUI();
+          breathInterval = setInterval(function () {
+            secLeft -= 1;
+            if (secLeft <= 0) {
+              phaseIdx += 1;
+              if (phaseIdx >= PHASES.length) {
+                phaseIdx = 0;
+                cycles += 1;
+                if (breathCyclesEl) breathCyclesEl.textContent = cycles;
+              }
+              secLeft = 4;
+              updateBreathUI();
+            } else if (breathSec) {
+              breathSec.textContent = secLeft;
+            }
+          }, 1000);
+        });
+      }
+
+      if (breathPauseBtn) breathPauseBtn.addEventListener("click", pauseBreathing);
+
+      if (breathResetBtn) {
+        breathResetBtn.addEventListener("click", function () {
+          pauseBreathing();
+          phaseIdx = 0;
+          secLeft = 4;
+          cycles = 0;
+          if (breathCyclesEl) breathCyclesEl.textContent = "0";
+          if (breathLabel) breathLabel.textContent = "Siap Mulai";
+          if (breathSec) breathSec.textContent = "4";
+          if (breathCircle) breathCircle.style.transform = "scale(0.76)";
+          document.querySelectorAll(".phase-step").forEach(function (el) { el.classList.remove("active"); });
+        });
+      }
+
+      // Grounding 5-4-3-2-1
+      const GROUNDING_STEPS = [
+        { title: "5 Hal yang Dilihat", desc: "Amati lima benda atau warna di sekitarmu." },
+        { title: "4 Hal yang Disentuh", desc: "Rasakan tekstur pakaian, meja, atau lantai." },
+        { title: "3 Hal yang Didengar", desc: "Dengarkan tiga suara pelan di sekitar." },
+        { title: "2 Hal yang Dicium", desc: "Tarik napas dan sadari dua aroma di sekitarmu." },
+        { title: "1 Hal yang Dirasakan / Disyukuri", desc: "Sadari satu rasa atau satu hal kecil yang disyukuri." }
+      ];
+      const groundingList = document.getElementById("grounding-list");
+      const groundingPct = document.getElementById("grounding-pct");
+      const groundingFill = document.getElementById("grounding-fill");
+      const groundingComplete = document.getElementById("grounding-complete");
+      const groundingResetBtn = document.getElementById("grounding-reset-btn");
+
+      function updateGroundingProgress() {
+        const checked = document.querySelectorAll(".grounding-cb:checked").length;
+        const pct = Math.round((checked / GROUNDING_STEPS.length) * 100);
+        if (groundingPct) groundingPct.textContent = pct + "% (" + checked + " / " + GROUNDING_STEPS.length + ")";
+        if (groundingFill) groundingFill.style.width = pct + "%";
+        if (groundingComplete) groundingComplete.classList.toggle("hidden", checked < GROUNDING_STEPS.length);
+      }
+
+      if (groundingList) {
+        groundingList.innerHTML = GROUNDING_STEPS.map(function (s, i) {
+          return (
+            '<div class="grounding-item">' +
+              '<label class="grounding-check-row">' +
+                '<input type="checkbox" class="grounding-cb" id="g-cb-' + i + '" />' +
+                '<div>' +
+                  '<strong style="display:block;font-size:0.98rem;">' + s.title + '</strong>' +
+                  '<span class="text-xs text-secondary">' + s.desc + '</span>' +
+                '</div>' +
+              '</label>' +
+              '<input type="text" class="grounding-note" placeholder="Catatan opsional (tidak disimpan)..." />' +
+            '</div>'
+          );
+        }).join("");
+
+        groundingList.querySelectorAll(".grounding-cb").forEach(function (cb) {
+          cb.addEventListener("change", updateGroundingProgress);
+        });
+      }
+
+      if (groundingResetBtn) {
+        groundingResetBtn.addEventListener("click", function () {
+          document.querySelectorAll(".grounding-cb").forEach(function (cb) { cb.checked = false; });
+          document.querySelectorAll(".grounding-note").forEach(function (n) { n.value = ""; });
+          updateGroundingProgress();
+          showToast("Checklist Grounding direset.", "info");
+        });
+      }
+
+      // Venting Box
+      const ventingInput = document.getElementById("venting-input");
+      const ventingReleaseBtn = document.getElementById("venting-release-btn");
+      const ventingMsg = document.getElementById("venting-message");
+
+      if (ventingReleaseBtn && ventingInput) {
+        ventingReleaseBtn.addEventListener("click", function () {
+          if (!ventingInput.value.trim()) {
+            showToast("Tuliskan dulu hal yang ingin dilepaskan.", "info");
+            ventingInput.focus();
+            return;
+          }
+          ventingInput.classList.add("venting-dissolve");
+          setTimeout(function () {
+            ventingInput.value = "";
+            ventingInput.classList.remove("venting-dissolve");
+            if (ventingMsg) ventingMsg.classList.remove("hidden");
+            showToast("Emosimu telah dilepaskan.", "success");
+          }, 1150);
+        });
+      }
+
+      // =======================================================================
+      // MODUL 2: KONSELING ANONIM (AES-256-GCM)
+      // =======================================================================
+      document.querySelectorAll("[data-konseling-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const tab = btn.getAttribute("data-konseling-tab");
+          document.querySelectorAll("[data-konseling-tab]").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          document.querySelectorAll("#page-konseling .tab-panel").forEach(function (p) {
+            p.classList.toggle("active", p.id === "konseling-panel-" + tab);
+          });
+        });
+      });
+
+      const curhatForm = document.getElementById("curhat-form");
+      const curhatError = document.getElementById("curhat-error");
+      const curhatSubmitBtn = document.getElementById("curhat-submit-btn");
+      const ticketConfirmBox = document.getElementById("ticket-confirm-box");
+      const newTicketCode = document.getElementById("new-ticket-code");
+      const newTicketJson = document.getElementById("new-ticket-json");
+      const copyCodeBtn = document.getElementById("copy-code-btn");
+
+      if (curhatForm) {
+        curhatForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          if (curhatError) curhatError.classList.add("hidden");
+
+          if (!HAS_WEB_CRYPTO) {
+            if (curhatError) {
+              curhatError.textContent = "Fitur enkripsi AES-256-GCM membutuhkan koneksi HTTPS (seperti GitHub Pages) atau localhost.";
+              curhatError.classList.remove("hidden");
+            }
+            return;
+          }
+
+          const category = document.getElementById("curhat-category").value;
+          const text = document.getElementById("curhat-text").value.trim();
+          const pin = document.getElementById("curhat-pin").value;
+          const checked = document.getElementById("curhat-privacy-check").checked;
+
+          if (!text) {
+            curhatError.textContent = "Pesan curhat tidak boleh kosong.";
+            curhatError.classList.remove("hidden");
+            return;
+          }
+          if (pin.length < 6) {
+            curhatError.textContent = "PIN Rahasia Tiket minimal 6 karakter.";
+            curhatError.classList.remove("hidden");
+            return;
+          }
+          if (!checked) {
+            curhatError.textContent = "Centang konfirmasi privasi terlebih dahulu.";
+            curhatError.classList.remove("hidden");
+            return;
+          }
+
+          curhatSubmitBtn.disabled = true;
+          curhatSubmitBtn.textContent = "Mengenkripsi pesan...";
+
+          try {
+            const list = readTickets();
+            const id = generateTicketId(list);
+            const now = new Date().toISOString();
+            const encryptedMessage = await encryptAESGCM(text, pin);
+
+            const ticket = {
+              id: id,
+              category: category,
+              status: "Tersimpan Terenkripsi — Menunggu Integrasi Cloud/Konselor",
+              createdAt: now,
+              encryptedMessage: encryptedMessage
+            };
+
+            list.unshift(ticket);
+            writeTickets(list);
+
+            if (newTicketCode) newTicketCode.textContent = "#" + id;
+            if (newTicketJson) newTicketJson.textContent = JSON.stringify(ticket, null, 2);
+            if (ticketConfirmBox) ticketConfirmBox.classList.remove("hidden");
+
+            curhatForm.reset();
+            showToast("Tiket #" + id + " berhasil dienkripsi.", "success");
+          } catch (err) {
+            curhatError.textContent = "Gagal mengenkripsi pesan. Pastikan browser mendukung Web Crypto API di HTTPS.";
+            curhatError.classList.remove("hidden");
+          } finally {
+            curhatSubmitBtn.disabled = false;
+            curhatSubmitBtn.textContent = "Enkripsi & Simpan Tiket";
+          }
+        });
+      }
+
+      if (copyCodeBtn && newTicketCode) {
+        copyCodeBtn.addEventListener("click", function () {
+          const code = newTicketCode.textContent.trim();
+          const tmp = document.createElement("input");
+          tmp.value = code;
+          document.body.appendChild(tmp);
+          tmp.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(tmp);
+          showToast("Kode " + code + " disalin.", "info");
+        });
+      }
+
+      // Cek Balasan & Dekripsi
+      const checkForm = document.getElementById("check-form");
+      const checkResult = document.getElementById("check-result");
+      const checkSubmitBtn = document.getElementById("check-submit-btn");
+
+      if (checkForm && checkResult) {
+        checkForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          if (!HAS_WEB_CRYPTO) {
+            checkResult.innerHTML =
+              '<div class="callout callout-warn"><span>Fitur dekripsi AES-256-GCM membutuhkan HTTPS (GitHub Pages) atau localhost.</span></div>';
+            return;
+          }
+
+          const code = document.getElementById("check-code").value.trim().toUpperCase().replace(/^#/, "");
+          const pin = document.getElementById("check-pin").value;
+          const list = readTickets();
+          const ticket = list.find(function (t) { return t.id.toUpperCase() === code; });
+
+          if (!ticket) {
+            checkResult.innerHTML =
+              '<div class="callout callout-info"><span>Kode tiket <strong>#' + escapeHTML(code) + '</strong> tidak ditemukan di penyimpanan lokal perangkat ini.</span></div>';
+            return;
+          }
+
+          checkSubmitBtn.disabled = true;
+          checkSubmitBtn.textContent = "Memverifikasi...";
+
+          try {
+            const plain = await decryptAESGCM(ticket.encryptedMessage, pin);
+            checkResult.innerHTML =
+              '<div class="stack-md">' +
+                '<div class="row-between">' +
+                  '<span class="badge">Integritas GCM Valid</span>' +
+                  '<span class="badge sky">' + escapeHTML(ticket.category) + '</span>' +
+                '</div>' +
+                '<div>' +
+                  '<div class="ticket-code">#' + escapeHTML(ticket.id) + '</div>' +
+                  '<p class="text-xs text-muted">Disimpan: ' + escapeHTML(formatDate(ticket.createdAt)) + '</p>' +
+                '</div>' +
+                '<div class="callout callout-info"><span><strong>Status:</strong> ' + escapeHTML(ticket.status) + '</span></div>' +
+                '<div class="stack-sm">' +
+                  '<strong class="text-sm">Isi Curhat (Terdekripsi):</strong>' +
+                  '<div class="decrypted-message">' + escapeHTML(plain) + '</div>' +
+                '</div>' +
+                '<details class="json-box">' +
+                  '<summary><span>Lihat Paket Data Terenkripsi (JSON)</span><span>▾</span></summary>' +
+                  '<pre>' + escapeHTML(JSON.stringify(ticket, null, 2)) + '</pre>' +
+                '</details>' +
+                '<button type="button" id="delete-this-ticket-btn" class="btn btn-danger-soft btn-sm btn-block">Hapus Tiket Ini</button>' +
+              '</div>';
+
+            const delBtn = document.getElementById("delete-this-ticket-btn");
+            if (delBtn) {
+              delBtn.addEventListener("click", function () {
+                openConfirm(
+                  "Hapus Tiket #" + ticket.id + "?",
+                  "Paket tiket terenkripsi ini akan dihapus dari penyimpanan lokal perangkat.",
+                  function () {
+                    const updated = readTickets().filter(function (t) { return t.id !== ticket.id; });
+                    writeTickets(updated);
+                    checkResult.innerHTML =
+                      '<div class="stack-sm" style="text-align:center;padding:2rem 1rem;"><strong>Tiket telah dihapus.</strong></div>';
+                    showToast("Tiket #" + ticket.id + " dihapus.", "success");
+                  }
+                );
+              });
+            }
+          } catch (err) {
+            checkResult.innerHTML =
+              '<div class="callout callout-warn"><span><strong>Dekripsi Gagal:</strong> PIN rahasia tiket tidak cocok atau paket data terenkripsi telah berubah.</span></div>';
+          } finally {
+            checkSubmitBtn.disabled = false;
+            checkSubmitBtn.textContent = "Buka Tiket";
+          }
+        });
+      }
+
+      // =======================================================================
+      // MODUL 3: SELF-SCREENING MANDIRI (8 PERTANYAAN)
+      // =======================================================================
+      const QUESTIONS = [
+        "Seberapa sering kamu merasa kewalahan dengan tugas sekolah atau kegiatan harian?",
+        "Seberapa sering kamu sulit berhenti memikirkan kekhawatiran tentang hari esok?",
+        "Seberapa sering kualitas tidurmu terganggu karena pikiran yang menumpuk?",
+        "Seberapa sering kamu merasa mudah tersinggung atau lelah menghadapi hal kecil?",
+        "Seberapa sering tubuhmu terasa lelah meski tidak melakukan aktivitas berat?",
+        "Seberapa sering kamu sulit berkonsentrasi saat belajar atau membaca?",
+        "Seberapa sering kamu ingin menarik diri dari teman atau lingkungan sekitar?",
+        "Seberapa sering kamu kehilangan semangat melakukan hal yang biasanya kamu sukai?"
+      ];
+      const OPTS = [
+        { label: "Tidak Pernah", val: 0 },
+        { label: "Kadang-kadang", val: 1 },
+        { label: "Cukup Sering", val: 2 },
+        { label: "Hampir Selalu", val: 3 }
+      ];
+
+      const screeningList = document.getElementById("screening-list");
+      const screeningProgressText = document.getElementById("screening-progress-text");
+      const screeningProgressFill = document.getElementById("screening-progress-fill");
+      const screeningForm = document.getElementById("screening-form");
+      const screeningResetBtn = document.getElementById("screening-reset-btn");
+      const screeningResult = document.getElementById("screening-result");
+
+      function updateScreeningProgress() {
+        let done = 0;
+        QUESTIONS.forEach(function (_, idx) {
+          if (document.querySelector('input[name="sq-' + idx + '"]:checked')) {
+            done += 1;
+            const card = document.getElementById("sq-card-" + idx);
+            if (card) card.classList.remove("highlight-missing");
+          }
+        });
+        const pct = Math.round((done / QUESTIONS.length) * 100);
+        if (screeningProgressText) screeningProgressText.textContent = done + " dari " + QUESTIONS.length + " terjawab";
+        if (screeningProgressFill) screeningProgressFill.style.width = pct + "%";
+      }
+
+      if (screeningList) {
+        screeningList.innerHTML = QUESTIONS.map(function (q, idx) {
+          const optsHtml = OPTS.map(function (o) {
+            return (
+              '<label class="q-opt">' +
+                '<input type="radio" name="sq-' + idx + '" value="' + o.val + '" />' +
+                '<span>' + o.label + '</span>' +
+              '</label>'
+            );
+          }).join("");
+          return (
+            '<div class="q-card" id="sq-card-' + idx + '">' +
+              '<div class="q-head">' +
+                '<span class="q-num">' + (idx + 1) + '</span>' +
+                '<p class="q-text">' + q + '</p>' +
+              '</div>' +
+              '<div class="q-opts">' + optsHtml + '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        screeningList.querySelectorAll('input[type="radio"]').forEach(function (r) {
+          r.addEventListener("change", updateScreeningProgress);
+        });
+      }
+
+      function resetScreening() {
+        if (screeningForm) screeningForm.reset();
+        document.querySelectorAll(".q-card").forEach(function (c) { c.classList.remove("highlight-missing"); });
+        if (screeningResult) screeningResult.classList.add("hidden");
+        updateScreeningProgress();
+      }
+
+      if (screeningResetBtn) {
+        screeningResetBtn.addEventListener("click", function () {
+          resetScreening();
+          showToast("Refleksi telah direset.", "info");
+        });
+      }
+
+      if (screeningForm && screeningResult) {
+        screeningForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          let score = 0;
+          let firstMissing = -1;
+
+          QUESTIONS.forEach(function (_, idx) {
+            const picked = document.querySelector('input[name="sq-' + idx + '"]:checked');
+            if (picked) {
+              score += parseInt(picked.value, 10);
+            } else if (firstMissing === -1) {
+              firstMissing = idx;
+            }
+          });
+
+          if (firstMissing !== -1) {
+            const card = document.getElementById("sq-card-" + firstMissing);
+            if (card) {
+              card.classList.add("highlight-missing");
+              card.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+            showToast("Mohon lengkapi semua pertanyaan terlebih dahulu.", "info");
+            return;
+          }
+
+          let badgeClass = "";
+          let category = "";
+          let title = "";
+          let desc = "";
+
+          if (score <= 7) {
+            badgeClass = "";
+            category = "Terkendali / Ringan";
+            title = "Ritmemu cukup terjaga dengan baik";
+            desc = "Beban pikiran dalam dua minggu terakhir tampak dalam tingkat ringan. Pertahankan waktu istirahat yang cukup dan kebiasaan sehat yang sudah kamu jalani.";
+          } else if (score <= 15) {
+            badgeClass = "lavender";
+            category = "Stres Sedang";
+            title = "Waktunya jeda dan atur napas sejenak";
+            desc = "Tekanan terasa cukup menumpuk akhir-akhir ini. Cobalah mengatur prioritas satu per satu, beristirahat dari layar, dan gunakan Emotion Toolkit untuk membantu menenangkan diri.";
+          } else {
+            badgeClass = "terra";
+            category = "Perlu Dukungan Lebih Lanjut";
+            title = "Kamu tidak harus menghadapinya sendirian";
+            desc = "Hasil refleksi ini bukan diagnosis medis, namun menandakan bebanmu cukup berat. Pertimbangkan dengan hangat untuk bercerita kepada orang tua, wali, Pembina PIK-R, Guru BK, atau tenaga profesional.";
+          }
+
+          screeningResult.innerHTML =
+            '<div class="card stack-md">' +
+              '<span class="badge ' + badgeClass + '" style="align-self:flex-start;">Skor ' + score + ' / 24 · ' + category + '</span>' +
+              '<h2 style="font-size:1.5rem;">' + title + '</h2>' +
+              '<p class="text-sm text-secondary">' + desc + '</p>' +
+              '<div class="hero-actions">' +
+                '<button type="button" id="res-go-toolkit" class="btn btn-primary btn-sm">Buka Emotion Toolkit</button>' +
+                '<button type="button" id="res-go-konseling" class="btn btn-lavender btn-sm">Konseling Anonim</button>' +
+                '<button type="button" id="res-reset-btn" class="btn btn-ghost btn-sm">Ulangi Refleksi</button>' +
+              '</div>' +
+            '</div>';
+
+          screeningResult.classList.remove("hidden");
+          document.getElementById("res-go-toolkit").addEventListener("click", function () { navigateTo("toolkit"); });
+          document.getElementById("res-go-konseling").addEventListener("click", function () { navigateTo("konseling"); });
+          document.getElementById("res-reset-btn").addEventListener("click", resetScreening);
+          screeningResult.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
